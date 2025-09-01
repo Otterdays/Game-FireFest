@@ -8,6 +8,7 @@ import { THE_PHS_X_ENGN } from '../systems/physics/PhysicsSystem'; // THE_PHS-X_
 import { InputSystem } from '../systems/input/InputSystem';
 import { AudioSystem } from '../systems/audio/AudioSystem';
 import { NetworkSystem } from '../systems/network/NetworkSystem';
+import { NameBubbleSystem } from '../systems/ui/NameBubbleSystem';
 
 export interface GameConfig {
   canvas: HTMLCanvasElement;
@@ -30,6 +31,7 @@ export class THE_BRAIN_ENGN {
   private inputSystem: InputSystem;
   private audioSystem: AudioSystem;
   private networkSystem: NetworkSystem;
+  private nameBubbleSystem: NameBubbleSystem;
   private eventSystem: EventSystem;
   
   // Game state
@@ -47,6 +49,7 @@ export class THE_BRAIN_ENGN {
     this.inputSystem = new InputSystem();
     this.audioSystem = new AudioSystem();
     this.networkSystem = new NetworkSystem();
+    this.nameBubbleSystem = new NameBubbleSystem();
   }
   
   async initialize(): Promise<void> {
@@ -80,6 +83,13 @@ export class THE_BRAIN_ENGN {
       } catch (networkError) {
         console.warn('Network system failed to initialize, continuing in offline mode:', networkError);
       }
+      
+      // Initialize name bubble system
+      console.log('Initializing name bubble system...');
+      await this.nameBubbleSystem.initialize();
+      this.nameBubbleSystem.setScene(this.renderSystem.getScene());
+      this.nameBubbleSystem.setCamera(this.renderSystem.getCamera());
+      console.log('Name bubble system initialized');
       
       // Set up event listeners
       console.log('Setting up event listeners...');
@@ -141,8 +151,7 @@ export class THE_BRAIN_ENGN {
     this.renderSystem.addLight(directionalLight);
     
     // Create player
-    // @ts-ignore - Intentionally unused for future use
-    const _player = this.createEntity('player');
+    const player = this.createEntity('player');
     
     // Add player mesh
     const playerGeometry = new THREE.CapsuleGeometry(0.5, 2, 4, 8);
@@ -152,6 +161,9 @@ export class THE_BRAIN_ENGN {
     playerMesh.castShadow = true;
     
     this.renderSystem.addObject(playerMesh);
+    
+    // Add name bubble for player
+    this.nameBubbleSystem.addPlayerName(player, 'Bean');
   }
   
   createEntity(id?: string): Entity {
@@ -220,6 +232,7 @@ export class THE_BRAIN_ENGN {
     this.physicsSystem.update(deltaTime); // THE_PHS-X_ENGN
     this.audioSystem.update(deltaTime);
     this.networkSystem.update(deltaTime);
+    this.nameBubbleSystem.update(deltaTime);
     
     // Update entities
     for (const entity of this.entities.values()) {
@@ -256,6 +269,7 @@ export class THE_BRAIN_ENGN {
     this.inputSystem.destroy();
     this.audioSystem.destroy();
     this.networkSystem.destroy();
+    this.nameBubbleSystem.destroy();
     
     console.log('-THE_BRAIN_ENGN- destroyed');
   }
@@ -295,5 +309,9 @@ export class THE_BRAIN_ENGN {
   
   get network(): NetworkSystem {
     return this.networkSystem;
+  }
+  
+  get nameBubbles(): NameBubbleSystem {
+    return this.nameBubbleSystem;
   }
 }
