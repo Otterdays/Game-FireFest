@@ -9,6 +9,7 @@ import { InputSystem } from '../systems/input/InputSystem';
 import { AudioSystem } from '../systems/audio/AudioSystem';
 import { NetworkSystem } from '../systems/network/NetworkSystem';
 import { NameBubbleSystem } from '../systems/ui/NameBubbleSystem';
+import { Player } from '../entities/Player';
 
 export interface GameConfig {
   canvas: HTMLCanvasElement;
@@ -150,20 +151,26 @@ export class THE_BRAIN_ENGN {
     this.renderSystem.addLight(ambientLight);
     this.renderSystem.addLight(directionalLight);
     
-    // Create player
-    const player = this.createEntity('player');
+    // Create player entity
+    const player = new Player('player');
+    this.entities.set('player', player);
     
-    // Add player mesh
-    const playerGeometry = new THREE.CapsuleGeometry(0.5, 2, 4, 8);
-    const playerMaterial = new THREE.MeshLambertMaterial({ color: 0x0066CC });
-    const playerMesh = new THREE.Mesh(playerGeometry, playerMaterial);
-    playerMesh.position.y = 1;
-    playerMesh.castShadow = true;
+    // Initialize player
+    await player.initialize();
     
-    this.renderSystem.addObject(playerMesh);
+    // Add player mesh to render system
+    this.renderSystem.addObject(player.getMesh());
+    
+    // Add player physics body to physics system
+    this.physicsSystem.addBody(player.getRigidBody().getBody(), 'player');
+    
+    // Set input system on player controller
+    player.getPlayerController().setInputSystem(this.inputSystem);
     
     // Add name bubble for player
     this.nameBubbleSystem.addPlayerName(player, 'Bean');
+    
+    console.log('Player entity created and initialized');
   }
   
   createEntity(id?: string): Entity {

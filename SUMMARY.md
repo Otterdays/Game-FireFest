@@ -31,6 +31,14 @@
 - **Debug Logging**: Detailed step-by-step initialization logging
 - **User Experience**: Click-to-retry functionality eliminates manual refresh needs
 
+### ✅ Version 0.01.1 Achievements (Phase 4)
+- **Three.js r179 Upgrade**: Successfully updated from r160 to latest version
+- **Comprehensive Knowledge Base**: Complete Three.js r161-r179 documentation
+- **Name Bubble System**: Player name display with billboard rendering
+- **Proper Player Entity**: Full ECS implementation with components
+- **System Architecture**: Complete System base class for all game systems
+- **Component Integration**: MeshRenderer, RigidBody, PlayerController properly integrated
+
 ## 📁 Project Structure
 ```
 Fire-Fest/
@@ -57,7 +65,7 @@ Fire-Fest/
 ## 🛠️ Technology Stack
 
 ### Core Technologies
-- **Three.js r160+** - Advanced 3D graphics and WebGL rendering
+- **Three.js r179+** - Latest advanced 3D graphics and WebGL rendering
 - **TypeScript 5.3+** - Type-safe development with latest features
 - **Vite 5.0+** - Lightning-fast build tool with HMR
 - **Node.js 20+** - Latest LTS with performance improvements
@@ -203,14 +211,17 @@ npm run format       # Format code
 3. **Development**: `npm run dev`
 4. **Building**: `npm run build`
 
-## 📊 Project Metrics (v0.01.0)
-- **Documentation**: 4 comprehensive guides created
-- **Dependencies**: 20+ bleeding-edge packages configured
+## 📊 Project Metrics (v0.01.1)
+- **Documentation**: 5 comprehensive guides created (including Three.js Knowledge Base)
+- **Dependencies**: 20+ bleeding-edge packages configured with latest versions
 - **Build System**: Optimized Vite configuration with code splitting
-- **Architecture**: Modular ECS system implemented
-- **Components**: 15+ component types implemented
-- **Core Systems**: 6 major systems completed (-THE_BRAIN_ENGN- & -THE_PHS-X_ENGN-)
-- **Game Features**: Basic gameplay loop functional
+- **Architecture**: Complete modular ECS system implemented
+- **Components**: 20+ component types implemented with proper integration
+- **Core Systems**: 7 major systems completed (-THE_BRAIN_ENGN- & -THE_PHS-X_ENGN-)
+- **Game Features**: Basic gameplay loop functional with player entity
+- **Name Bubble System**: Player identification with billboard rendering
+- **Three.js Version**: Latest r179 with comprehensive feature documentation
+- **Entity System**: Proper Player entity with MeshRenderer, RigidBody, PlayerController
 - **Loading System**: Advanced 2.5s minimum load time with progress tracking
 - **Error Handling**: Comprehensive error handling with retry mechanism
 - **User Experience**: Click-to-retry functionality eliminates manual refresh
@@ -225,5 +236,5 @@ npm run format       # Format code
 ---
 
 **Last Updated**: December 2024  
-**Status**: Version 0.01.0 Complete - Core Systems Operational  
-**Next Milestone**: Multiplayer Integration & Advanced Physics (v0.02.0)
+**Status**: Version 0.01.1 Complete - Player Entity & Name Bubble System Operational  
+**Next Milestone**: WASD Movement & Advanced Physics (v0.01.2)

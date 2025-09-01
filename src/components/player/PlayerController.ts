@@ -18,15 +18,15 @@ export class PlayerController extends BaseComponent {
       this.physicsBody = rigidBodyComponent.getBody();
     }
     
-    // Set up input system reference - this should be injected from the game engine
-    this.inputSystem = new InputSystem();
+    // Input system will be set by the game engine
+    // this.inputSystem will be set via setInputSystem method
     
     console.log('Player controller initialized');
   }
   
-  update(deltaTime: number): void {
-    if (!this.active) return;
-    
+    update(deltaTime: number): void {
+    if (!this.active || !this.inputSystem) return;
+
     const inputState = this.inputSystem.getInputState();
     this.handleMovement(inputState, deltaTime);
     this.handleJump(inputState);
@@ -93,12 +93,16 @@ export class PlayerController extends BaseComponent {
     this.jumpForce = force;
   }
   
-  setGrounded(grounded: boolean): void {
+    setGrounded(grounded: boolean): void {
     this.isGrounded = grounded;
   }
-  
+
   isPlayerGrounded(): boolean {
     return this.isGrounded;
+  }
+
+  setInputSystem(inputSystem: InputSystem): void {
+    this.inputSystem = inputSystem;
   }
   
   destroy(): void {

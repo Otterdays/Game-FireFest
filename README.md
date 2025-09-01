@@ -6,10 +6,10 @@
 
 **Cutting-edge Three.js multiplayer battlefield game built with bleeding-edge web technologies**
 
-**Version 0.01.0** - Core systems operational with advanced loading screen and error handling.
+**Version 0.01.1** - Player entity system with name bubbles and Three.js r179 upgrade.
 
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.01.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.01.1-blue.svg)](CHANGELOG.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue.svg)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-r179+-green.svg)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.0+-purple.svg)](https://vitejs.dev/)

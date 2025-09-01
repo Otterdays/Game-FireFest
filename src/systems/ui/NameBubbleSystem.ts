@@ -55,6 +55,7 @@ export class NameBubbleSystem extends System {
 
   addPlayerName(entity: any, name?: string): PlayerName {
     const playerName = name || this.config.defaultName;
+    
     const nameBubble = new PlayerName(entity, {
       name: playerName,
       fontSize: this.config.fontSize,

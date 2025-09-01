@@ -15,6 +15,15 @@ export class Entity {
     this.id = id || nanoid();
     this.transform = new Transform();
   }
+
+  async initialize(): Promise<void> {
+    // Initialize all components
+    for (const component of this.components.values()) {
+      if (component.initialize) {
+        await component.initialize();
+      }
+    }
+  }
   
   addComponent<T extends Component>(component: T): T {
     this.components.set(component.constructor.name, component);
