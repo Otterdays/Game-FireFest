@@ -55,12 +55,14 @@ export class Entity {
     return Array.from(this.components.values());
   }
   
-  update(deltaTime: number): void {
+    update(deltaTime: number): void {
     if (!this.active) return;
-    
+
     for (const component of this.components.values()) {
       if (component.active) {
         component.update(deltaTime);
+      } else {
+        console.log(`Component ${component.constructor.name} is not active`);
       }
     }
   }

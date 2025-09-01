@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import * as CANNON from 'cannon-es';
 import { nanoid } from 'nanoid';
 import { Entity } from './Entity';
 // import { Transform } from './Transform'; // Unused import
@@ -66,6 +67,7 @@ export class THE_BRAIN_ENGN {
       
       console.log('Initializing input system...');
       await this.inputSystem.initialize();
+      this.inputSystem.setCanvas(this._config.canvas); // Set canvas for pointer lock
       console.log('Input system initialized');
       
       console.log('Initializing audio system...');
@@ -130,17 +132,27 @@ export class THE_BRAIN_ENGN {
   }
   
   private async createInitialScene(): Promise<void> {
-    // Create ground plane
-    // @ts-ignore - Intentionally unused for future use
-    const _ground = this.createEntity('ground');
+    // Create ground plane with physics
     const groundGeometry = new THREE.PlaneGeometry(100, 100);
     const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x90EE90 });
     const groundMesh = new THREE.Mesh(groundGeometry, groundMaterial);
     groundMesh.rotation.x = -Math.PI / 2;
     groundMesh.position.y = -1;
     
-    // Add renderer component
+    // Add visual ground to render system
     this.renderSystem.addObject(groundMesh);
+    
+    // Create physics ground
+    const groundShape = new CANNON.Plane();
+    const groundBody = new CANNON.Body({ mass: 0 }); // Static body
+    groundBody.addShape(groundShape);
+    groundBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+    groundBody.position.set(0, -1, 0);
+    
+    // Add physics ground to physics system
+    this.physicsSystem.addBody(groundBody, 'ground');
+    
+    console.log('Ground created with physics');
     
     // Create some basic lighting
     const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
@@ -160,16 +172,35 @@ export class THE_BRAIN_ENGN {
     
     // Add player mesh to render system
     this.renderSystem.addObject(player.getMesh());
+    console.log('Player mesh added to render system:', player.getMesh().position);
+    console.log('Player mesh visible:', player.getMesh().visible);
+    console.log('Player mesh geometry:', player.getMesh().geometry);
+    console.log('Player mesh material:', player.getMesh().material);
     
     // Add player physics body to physics system
-    this.physicsSystem.addBody(player.getRigidBody().getBody(), 'player');
+    const playerBody = player.getRigidBody().getBody();
+    this.physicsSystem.addBody(playerBody, 'player');
+    
+    console.log('Player physics body added to physics system at position:', playerBody.position);
     
     // Set input system on player controller
     player.getPlayerController().setInputSystem(this.inputSystem);
     
+    // Connect player mouse look to camera controller
+    player.on('player:look', (data: { deltaX: number, deltaY: number }) => {
+      this.renderSystem.getCameraController().handleMouseLook(data.deltaX, data.deltaY);
+    });
+    
     // Add name bubble for player
     this.nameBubbleSystem.addPlayerName(player, 'Bean');
     
+    // Set player as camera target after a brief delay to ensure everything is initialized
+    setTimeout(() => {
+      console.log('Setting player mesh as camera target:', player.getMesh());
+      console.log('Player mesh position when setting as target:', player.getMesh().position);
+      this.renderSystem.setCameraTarget(player.getMesh());
+    }, 100);
+
     console.log('Player entity created and initialized');
   }
   
@@ -237,6 +268,15 @@ export class THE_BRAIN_ENGN {
     // Update systems
     this.inputSystem.update(deltaTime);
     this.physicsSystem.update(deltaTime); // THE_PHS-X_ENGN
+    this.renderSystem.update(deltaTime); // Update camera controller
+    
+    // Debug player position occasionally
+    const player = this.entities.get('player');
+    if (player && Math.random() < 0.01) { // Log occasionally
+      console.log(`Player transform: ${player.transform.position.x.toFixed(2)}, ${player.transform.position.y.toFixed(2)}, ${player.transform.position.z.toFixed(2)}`);
+      console.log(`Player mesh: ${player.getMesh().position.x.toFixed(2)}, ${player.getMesh().position.y.toFixed(2)}, ${player.getMesh().position.z.toFixed(2)}`);
+    }
+    
     this.audioSystem.update(deltaTime);
     this.networkSystem.update(deltaTime);
     this.nameBubbleSystem.update(deltaTime);

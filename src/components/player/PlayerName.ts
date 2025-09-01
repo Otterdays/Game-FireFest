@@ -50,18 +50,19 @@ export class PlayerName extends BaseComponent {
     this.material = new THREE.SpriteMaterial({
       map: this.texture,
       transparent: true,
-      alphaTest: 0.1,
+      alphaTest: 0.01,
       depthTest: false,
-      depthWrite: false
+      depthWrite: false,
+      color: 0xffffff // White color
     });
     
     // Create sprite
     this.sprite = new THREE.Sprite(this.material);
-    this.sprite.scale.set(2, 0.5, 1); // Adjust size as needed
+    this.sprite.scale.set(4, 1, 1); // Make it larger and more visible
     this.sprite.position.copy(this.config.offset);
     
-    // Initially hidden
-    this.sprite.visible = false;
+    // Initially visible for testing
+    this.sprite.visible = true;
   }
 
   async initialize(): Promise<void> {
@@ -71,7 +72,15 @@ export class PlayerName extends BaseComponent {
   }
 
   update(deltaTime: number): void {
-    if (!this.active || !this.camera) return;
+    if (!this.active) {
+      console.log('PlayerName not active');
+      return;
+    }
+    
+    if (!this.camera) {
+      console.log('PlayerName no camera');
+      return;
+    }
 
     // Update sprite position relative to entity
     this.sprite.position.copy(this.entity.transform.position).add(this.config.offset);
@@ -79,29 +88,27 @@ export class PlayerName extends BaseComponent {
     // Calculate distance to camera
     const distance = this.sprite.position.distanceTo(this.camera.position);
     
-    // Handle visibility and fading based on distance
-    if (distance > this.config.maxDistance) {
-      this.sprite.visible = false;
-      return;
-    }
-    
+    // Always visible for debugging
     this.sprite.visible = true;
-    
-    // Fade out when getting close to fade distance
-    if (distance > this.config.fadeDistance) {
-      const fadeFactor = 1 - (distance - this.config.fadeDistance) / (this.config.maxDistance - this.config.fadeDistance);
-      this.material.opacity = Math.max(0.1, fadeFactor);
-    } else {
-      this.material.opacity = 1.0;
-    }
+    this.material.opacity = 1.0;
     
     // Make sprite always face camera (billboard effect)
     this.sprite.lookAt(this.camera.position);
+    
+    // Debug logging (reduced frequency)
+    if (Math.random() < 0.001) { // Log very occasionally to avoid spam
+      console.log(`Name bubble - Position: ${this.sprite.position.x.toFixed(2)}, ${this.sprite.position.y.toFixed(2)}, ${this.sprite.position.z.toFixed(2)}, Visible: ${this.sprite.visible}, Distance: ${distance.toFixed(2)}`);
+    }
   }
 
   private updateNameTexture(): void {
     const ctx = this.canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      console.error('Failed to get 2D context for name bubble');
+      return;
+    }
+
+    console.log(`Updating name texture for: ${this.config.name}`);
 
     // Clear canvas
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -141,6 +148,8 @@ export class PlayerName extends BaseComponent {
     
     // Update texture
     this.texture.needsUpdate = true;
+    
+    console.log(`Name texture updated - Canvas size: ${this.canvas.width}x${this.canvas.height}, Text: ${this.config.name}`);
   }
 
   setName(name: string): void {

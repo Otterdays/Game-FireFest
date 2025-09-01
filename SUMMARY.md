@@ -39,6 +39,22 @@
 - **System Architecture**: Complete System base class for all game systems
 - **Component Integration**: MeshRenderer, RigidBody, PlayerController properly integrated
 
+### ✅ Version 0.01.2 Achievements (Phase 5) - Player Movement & Camera Fixes
+- **Fixed Player Movement**: Corrected movement direction calculation to use local player coordinates
+- **Third-Person Camera**: Implemented proper third-person camera system with spherical coordinates
+- **Mouse Look Integration**: Added mouse look functionality to camera controller with pitch/yaw limits
+- **Camera Controller**: Enhanced camera system with smooth following and proper offset positioning
+- **Movement Physics**: Fixed physics body to entity transform synchronization
+- **Input System Integration**: Connected player input to camera controls via event system
+
+### ✅ Version 0.01.3 Achievements (Phase 6) - Camera Speed & Character Design
+- **Optimized Camera Speed**: Increased mouse sensitivity 25x for responsive camera controls
+- **Fixed Mouse Delta System**: Resolved mouse delta accumulation and consumption issues
+- **Character Eyes**: Added funny white eyes with black pupils to the bean character
+- **Enhanced Visual Appeal**: Bean character now has expressive facial features
+- **Improved User Experience**: Camera movement is now smooth and responsive
+- **Complete Third-Person Controls**: Full WASD movement + mouse look functionality working
+
 ## 📁 Project Structure
 ```
 Fire-Fest/
@@ -211,7 +227,7 @@ npm run format       # Format code
 3. **Development**: `npm run dev`
 4. **Building**: `npm run build`
 
-## 📊 Project Metrics (v0.01.1)
+## 📊 Project Metrics (v0.01.3)
 - **Documentation**: 5 comprehensive guides created (including Three.js Knowledge Base)
 - **Dependencies**: 20+ bleeding-edge packages configured with latest versions
 - **Build System**: Optimized Vite configuration with code splitting
@@ -225,6 +241,11 @@ npm run format       # Format code
 - **Loading System**: Advanced 2.5s minimum load time with progress tracking
 - **Error Handling**: Comprehensive error handling with retry mechanism
 - **User Experience**: Click-to-retry functionality eliminates manual refresh
+- **Player Movement**: Fixed WASD movement with proper local coordinate system
+- **Camera System**: Third-person camera with mouse look and smooth following
+- **Physics Integration**: Proper physics body to visual mesh synchronization
+- **Character Design**: Bean character with expressive eyes and facial features
+- **Input System**: Optimized mouse sensitivity and delta handling for responsive controls
 
 ## 🔮 Future Enhancements
 - **WebXR Support** - VR/AR gameplay
@@ -236,5 +257,5 @@ npm run format       # Format code
 ---
 
 **Last Updated**: December 2024  
-**Status**: Version 0.01.1 Complete - Player Entity & Name Bubble System Operational  
-**Next Milestone**: WASD Movement & Advanced Physics (v0.01.2)
+**Status**: Version 0.01.3 Complete - Camera Speed & Character Design Complete  
+**Next Milestone**: Advanced Physics & Weapon Systems (v0.01.4)

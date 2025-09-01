@@ -181,8 +181,12 @@ export class InputSystem {
   
   private handleMouseMove(event: MouseEvent): void {
     if (this.isPointerLocked) {
-      this.inputState.mouseDeltaX = event.movementX;
-      this.inputState.mouseDeltaY = event.movementY;
+      this.inputState.mouseDeltaX += event.movementX;
+      this.inputState.mouseDeltaY += event.movementY;
+      // Only log occasionally to avoid spam
+      if (Math.random() < 0.01) {
+        console.log(`Mouse move (locked): movementX=${event.movementX}, movementY=${event.movementY}, accumulated deltaX=${this.inputState.mouseDeltaX}, deltaY=${this.inputState.mouseDeltaY}`);
+      }
     } else {
       this.inputState.mouseX = event.clientX;
       this.inputState.mouseY = event.clientY;
@@ -196,6 +200,7 @@ export class InputSystem {
   
   private handlePointerLockChange(): void {
     this.isPointerLocked = document.pointerLockElement === this.canvas;
+    console.log('Pointer lock changed:', this.isPointerLocked ? 'LOCKED' : 'UNLOCKED');
   }
   
   private handlePointerLockError(): void {
@@ -215,7 +220,10 @@ export class InputSystem {
   
   requestPointerLock(): void {
     if (this.canvas && !this.isPointerLocked) {
+      console.log('Requesting pointer lock...');
       this.canvas.requestPointerLock();
+    } else {
+      console.log('Cannot request pointer lock - canvas:', !!this.canvas, 'already locked:', this.isPointerLocked);
     }
   }
   
@@ -240,9 +248,8 @@ export class InputSystem {
       }
     }
     
-    // Reset mouse delta
-    this.inputState.mouseDeltaX = 0;
-    this.inputState.mouseDeltaY = 0;
+    // Don't reset mouse delta here - let the components consume it
+    // The mouse delta will be reset when components read it
   }
   
   getInputState(): InputState {
@@ -273,6 +280,11 @@ export class InputSystem {
   
   getPointerLocked(): boolean {
     return this.isPointerLocked;
+  }
+  
+  resetMouseDelta(): void {
+    this.inputState.mouseDeltaX = 0;
+    this.inputState.mouseDeltaY = 0;
   }
   
   destroy(): void {

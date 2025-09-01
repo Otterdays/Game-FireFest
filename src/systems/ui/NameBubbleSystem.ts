@@ -75,6 +75,9 @@ export class NameBubbleSystem extends System {
     // Add to scene
     if (this.scene) {
       this.scene.add(nameBubble.getSprite());
+      console.log(`Name bubble sprite added to scene for ${playerName}`);
+    } else {
+      console.error('No scene available for name bubble');
     }
 
     // Store reference

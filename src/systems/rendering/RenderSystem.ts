@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { EffectComposer, RenderPass } from 'postprocessing';
+import { CameraController } from './CameraController';
 
 export interface RenderConfig {
   antialias: boolean;
@@ -16,6 +17,7 @@ export class RenderSystem {
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
   private composer!: EffectComposer;
+  private cameraController!: CameraController;
   
   private width: number;
   private height: number;
@@ -65,8 +67,19 @@ export class RenderSystem {
     
     // Create camera
     this.camera = new THREE.PerspectiveCamera(75, this.aspectRatio, 0.1, 1000);
-    this.camera.position.set(0, 5, 10);
-    this.camera.lookAt(0, 0, 0);
+    this.camera.position.set(0, 3, 8); // Start closer to where player will be
+    this.camera.lookAt(0, 1, 0); // Look at where player will be
+    
+    // Create camera controller
+    this.cameraController = new CameraController(this.camera, {
+      offset: new THREE.Vector3(0, 1, 0), // Behind player
+      lookAtOffset: new THREE.Vector3(0, 1, 0), // Look at player's head
+      smoothness: 0.15,
+      minDistance: 3,
+      maxDistance: 15,
+      mouseSensitivity: 0.05, // Increased from 0.01 to 0.05 (5x faster again, total 25x from original)
+      pitchLimit: Math.PI / 3
+    });
     
     // Create post-processing composer
     this.composer = new EffectComposer(this.renderer);
@@ -80,6 +93,18 @@ export class RenderSystem {
   
   render(): void {
     this.composer.render();
+  }
+  
+  update(deltaTime: number): void {
+    this.cameraController.update(deltaTime);
+  }
+  
+  setCameraTarget(target: THREE.Object3D | null): void {
+    this.cameraController.setFollowTarget(target);
+  }
+  
+  getCameraController(): CameraController {
+    return this.cameraController;
   }
   
   resize(width: number, height: number): void {
@@ -96,6 +121,8 @@ export class RenderSystem {
   
   addObject(object: THREE.Object3D): void {
     this.scene.add(object);
+    console.log(`Added object to scene: ${object.type} at position:`, object.position);
+    console.log(`Scene now has ${this.scene.children.length} objects`);
   }
   
   removeObject(object: THREE.Object3D): void {
@@ -114,7 +141,7 @@ export class RenderSystem {
     this.camera.position.set(x, y, z);
   }
   
-  setCameraTarget(x: number, y: number, z: number): void {
+  setCameraLookAt(x: number, y: number, z: number): void {
     this.camera.lookAt(x, y, z);
   }
   

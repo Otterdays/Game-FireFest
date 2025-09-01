@@ -9,16 +9,13 @@ export class Player extends Entity {
   private meshRenderer: MeshRenderer;
   private rigidBody: RigidBody;
   private playerController: PlayerController;
-  private mesh: THREE.Mesh;
 
   constructor(id: string = 'player') {
     super(id);
     
-    // Create player mesh
+    // Create player geometry and material
     const playerGeometry = new THREE.CapsuleGeometry(0.5, 2, 4, 8);
     const playerMaterial = new THREE.MeshLambertMaterial({ color: 0x0066CC });
-    this.mesh = new THREE.Mesh(playerGeometry, playerMaterial);
-    this.mesh.castShadow = true;
     
     // Create physics body
     const playerShape = new CANNON.Cylinder(0.5, 0.5, 2, 8);
@@ -34,11 +31,67 @@ export class Player extends Entity {
 
   async initialize(): Promise<void> {
     await super.initialize();
-    console.log(`Player ${this.id} initialized`);
+    
+    // Set up physics body position after initialization
+    const body = this.rigidBody.getBody();
+    body.position.set(0, 1, 0);
+    body.material = new CANNON.Material('playerMaterial');
+    
+    // Add some friction and restitution
+    body.material.friction = 0.4;
+    body.material.restitution = 0.1;
+    
+    // Add linear damping to prevent sliding
+    body.linearDamping = 0.4;
+    body.angularDamping = 0.4;
+    
+    // Set maximum velocity to prevent extreme speeds
+    body.maxVelocity = 10;
+    
+    // Add funny eyes to the bean!
+    this.addFunnyEyes();
+    
+    console.log(`Player ${this.id} initialized with physics body at position:`, body.position);
+  }
+  
+  private addFunnyEyes(): void {
+    const playerMesh = this.getMesh();
+    
+    // Create left eye
+    const leftEyeGeometry = new THREE.SphereGeometry(0.15, 8, 6);
+    const leftEyeMaterial = new THREE.MeshLambertMaterial({ color: 0xFFFFFF });
+    const leftEye = new THREE.Mesh(leftEyeGeometry, leftEyeMaterial);
+    leftEye.position.set(-0.2, 0.3, 0.4); // Left side, slightly up, in front
+    leftEye.castShadow = true;
+    
+    // Create right eye
+    const rightEyeGeometry = new THREE.SphereGeometry(0.15, 8, 6);
+    const rightEyeMaterial = new THREE.MeshLambertMaterial({ color: 0xFFFFFF });
+    const rightEye = new THREE.Mesh(rightEyeGeometry, rightEyeMaterial);
+    rightEye.position.set(0.2, 0.3, 0.4); // Right side, slightly up, in front
+    rightEye.castShadow = true;
+    
+    // Create pupils
+    const pupilGeometry = new THREE.SphereGeometry(0.08, 6, 4);
+    const pupilMaterial = new THREE.MeshLambertMaterial({ color: 0x000000 });
+    
+    const leftPupil = new THREE.Mesh(pupilGeometry, pupilMaterial);
+    leftPupil.position.set(-0.2, 0.3, 0.5); // Slightly more forward than eyes
+    
+    const rightPupil = new THREE.Mesh(pupilGeometry, pupilMaterial);
+    rightPupil.position.set(0.2, 0.3, 0.5); // Slightly more forward than eyes
+    
+    // Add eyes as children of the player mesh
+    playerMesh.add(leftEye);
+    playerMesh.add(rightEye);
+    playerMesh.add(leftPupil);
+    playerMesh.add(rightPupil);
+    
+    console.log('Added funny eyes to the bean! 👀');
   }
 
   getMesh(): THREE.Mesh {
-    return this.mesh;
+    return this.meshRenderer.getMesh();
   }
 
   getMeshRenderer(): MeshRenderer {
