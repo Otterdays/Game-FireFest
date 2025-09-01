@@ -229,7 +229,7 @@ export class InputSystem {
     this.canvas = canvas;
   }
   
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     // Update gamepad state
     if (this.inputState.gamepadConnected) {
       const gamepads = navigator.getGamepads();

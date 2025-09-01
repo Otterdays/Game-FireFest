@@ -4,9 +4,9 @@ import * as THREE from 'three';
 export class MeshRenderer extends BaseComponent {
   private mesh: THREE.Mesh;
   private material: THREE.Material;
-  private geometry: THREE.Geometry;
+  private geometry: THREE.BufferGeometry;
   
-  constructor(entity: any, geometry: THREE.Geometry, material: THREE.Material) {
+  constructor(entity: any, geometry: THREE.BufferGeometry, material: THREE.Material) {
     super(entity);
     this.geometry = geometry;
     this.material = material;
@@ -22,7 +22,7 @@ export class MeshRenderer extends BaseComponent {
     console.log('Mesh renderer initialized');
   }
   
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     if (!this.active) return;
     
     // Sync mesh with entity transform
@@ -39,7 +39,7 @@ export class MeshRenderer extends BaseComponent {
     return this.material;
   }
   
-  getGeometry(): THREE.Geometry {
+  getGeometry(): THREE.BufferGeometry {
     return this.geometry;
   }
   
@@ -48,7 +48,7 @@ export class MeshRenderer extends BaseComponent {
     this.mesh.material = material;
   }
   
-  setGeometry(geometry: THREE.Geometry): void {
+  setGeometry(geometry: THREE.BufferGeometry): void {
     this.geometry = geometry;
     this.mesh.geometry = geometry;
   }

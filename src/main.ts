@@ -132,7 +132,8 @@ class FireFestGame {
     }
   }
   
-  private showError(message: string): void {
+  // @ts-ignore - Intentionally unused for future use
+  private _showError(message: string): void {
     const errorDiv = document.createElement('div');
     errorDiv.style.cssText = `
       position: fixed;

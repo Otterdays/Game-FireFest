@@ -38,7 +38,7 @@ export abstract class Weapon extends BaseComponent {
     console.log(`${this.getWeaponType()} weapon initialized`);
   }
   
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     if (!this.active) return;
     
     // Handle reloading

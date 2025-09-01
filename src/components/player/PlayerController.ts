@@ -1,10 +1,11 @@
 import { BaseComponent } from '../../core/Component';
 import { InputSystem } from '../../systems/input/InputSystem';
+import { RigidBody } from '../physics/RigidBody';
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es'; // THE_PHS-X_ENGN
 
 export class PlayerController extends BaseComponent {
-  private inputSystem: InputSystem;
+  private inputSystem!: InputSystem;
   private movementSpeed: number = 5.0;
   private jumpForce: number = 10.0;
   private isGrounded: boolean = false;
@@ -12,13 +13,13 @@ export class PlayerController extends BaseComponent {
   
   async initialize(): Promise<void> {
     // Get physics body from entity
-    const rigidBodyComponent = this.entity.getComponent('RigidBody');
+    const rigidBodyComponent = this.entity.getComponent(RigidBody);
     if (rigidBodyComponent) {
       this.physicsBody = rigidBodyComponent.getBody();
     }
     
-    // Set up input system reference
-    this.inputSystem = this.entity.getComponent('InputSystem') || new InputSystem();
+    // Set up input system reference - this should be injected from the game engine
+    this.inputSystem = new InputSystem();
     
     console.log('Player controller initialized');
   }

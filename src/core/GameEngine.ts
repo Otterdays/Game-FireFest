@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { nanoid } from 'nanoid';
 import { Entity } from './Entity';
-import { Transform } from './Transform';
+// import { Transform } from './Transform'; // Unused import
 import { EventSystem } from './EventSystem';
 import { RenderSystem } from '../systems/rendering/RenderSystem';
 import { THE_PHS_X_ENGN } from '../systems/physics/PhysicsSystem'; // THE_PHS-X_ENGN
@@ -18,7 +18,8 @@ export interface GameConfig {
 }
 
 export class THE_BRAIN_ENGN {
-  private config: GameConfig;
+  // @ts-ignore - Intentionally unused for future use
+  private _config: GameConfig; // Prefix with underscore to indicate intentionally unused
   private isRunning: boolean = false;
   private lastTime: number = 0;
   private targetFrameTime: number = 0;
@@ -36,7 +37,7 @@ export class THE_BRAIN_ENGN {
   private gameState: 'loading' | 'running' | 'paused' | 'stopped' = 'loading';
   
   constructor(config: GameConfig) {
-    this.config = config;
+    this._config = config;
     this.targetFrameTime = 1000 / config.maxFPS;
     
     // Initialize systems
@@ -119,7 +120,8 @@ export class THE_BRAIN_ENGN {
   
   private async createInitialScene(): Promise<void> {
     // Create ground plane
-    const ground = this.createEntity('ground');
+    // @ts-ignore - Intentionally unused for future use
+    const _ground = this.createEntity('ground');
     const groundGeometry = new THREE.PlaneGeometry(100, 100);
     const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x90EE90 });
     const groundMesh = new THREE.Mesh(groundGeometry, groundMaterial);
@@ -139,7 +141,8 @@ export class THE_BRAIN_ENGN {
     this.renderSystem.addLight(directionalLight);
     
     // Create player
-    const player = this.createEntity('player');
+    // @ts-ignore - Intentionally unused for future use
+    const _player = this.createEntity('player');
     
     // Add player mesh
     const playerGeometry = new THREE.CapsuleGeometry(0.5, 2, 4, 8);

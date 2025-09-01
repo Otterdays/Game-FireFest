@@ -11,7 +11,7 @@
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-0.01.0-blue.svg)](CHANGELOG.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue.svg)](https://www.typescriptlang.org/)
-[![Three.js](https://img.shields.io/badge/Three.js-r160+-green.svg)](https://threejs.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-r179+-green.svg)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.0+-purple.svg)](https://vitejs.dev/)
 
 </div>
@@ -68,7 +68,7 @@
 ## 🚀 Tech Stack
 
 ### Core Technologies
-- **Three.js r160+** - Advanced 3D graphics and WebGL rendering
+- **Three.js r179+** - Advanced 3D graphics and WebGL rendering
 - **TypeScript 5.3+** - Type-safe development with latest features
 - **Vite 5.0+** - Lightning-fast build tool with HMR
 - **Node.js 20+** - Latest LTS with performance improvements

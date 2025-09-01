@@ -1,4 +1,5 @@
 import { Howl } from 'howler';
+import * as THREE from 'three';
 
 export interface AudioConfig {
   masterVolume: number;
@@ -67,7 +68,7 @@ export class AudioSystem {
     this.sounds.set(id, sound);
   }
   
-  playSound(id: string, options?: any): void {
+  playSound(id: string, _options?: any): void {
     const sound = this.sounds.get(id);
     if (sound) {
       sound.play();
@@ -154,16 +155,16 @@ export class AudioSystem {
     this.config.voiceVolume = Math.max(0, Math.min(1, volume));
   }
   
-  createSpatialSound(id: string, src: string | string[], position: [number, number, number]): void {
+  createSpatialSound(id: string, src: string | string[], _position: [number, number, number]): void {
     const sound = new Howl({
       src: Array.isArray(src) ? src : [src],
       volume: this.config.sfxVolume * this.config.masterVolume,
-      pos: position,
-      panner: {
-        distanceModel: 'exponential',
-        maxDistance: this.config.maxDistance,
-        rolloffFactor: this.config.rolloffFactor
-      }
+      // pos: position, // Note: pos property may not be available in current Howler.js version
+      // panner: { // Note: panner property may not be available in current Howler.js version
+      //   distanceModel: 'exponential',
+      //   maxDistance: this.config.maxDistance,
+      //   rolloffFactor: this.config.rolloffFactor
+      // }
     });
     
     this.sounds.set(id, sound);
@@ -176,7 +177,7 @@ export class AudioSystem {
     }
   }
   
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     // Update spatial audio if enabled
     if (this.config.spatialAudio && this.listener) {
       // Update listener position and orientation

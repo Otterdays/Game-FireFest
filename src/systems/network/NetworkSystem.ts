@@ -185,13 +185,13 @@ export class NetworkSystem {
     }
   }
   
-  on(event: string, callback: Function): void {
+  on(event: string, callback: (...args: any[]) => void): void {
     if (this.socket) {
       this.socket.on(event, callback);
     }
   }
   
-  off(event: string, callback?: Function): void {
+  off(event: string, callback?: (...args: any[]) => void): void {
     if (this.socket) {
       if (callback) {
         this.socket.off(event, callback);
@@ -207,7 +207,7 @@ export class NetworkSystem {
     }
   }
   
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     // Send periodic ping
     if (Date.now() - this.lastPingTime > 5000) {
       this.ping();

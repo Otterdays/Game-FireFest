@@ -21,8 +21,13 @@ export class Entity {
     return component;
   }
   
-  getComponent<T extends Component>(type: new (...args: any[]) => T): T | null {
-    return (this.components.get(type.name) as T) || null;
+  getComponent<T extends Component>(type: new (...args: any[]) => T): T | null;
+  getComponent(type: string): Component | null;
+  getComponent(type: any): Component | null {
+    if (typeof type === 'string') {
+      return this.components.get(type) || null;
+    }
+    return (this.components.get(type.name) as Component) || null;
   }
   
   hasComponent<T extends Component>(type: new (...args: any[]) => T): boolean {

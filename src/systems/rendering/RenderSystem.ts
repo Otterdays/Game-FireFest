@@ -12,10 +12,10 @@ export interface RenderConfig {
 
 export class RenderSystem {
   private canvas: HTMLCanvasElement;
-  private renderer: THREE.WebGLRenderer;
-  private scene: THREE.Scene;
-  private camera: THREE.PerspectiveCamera;
-  private composer: EffectComposer;
+  private renderer!: THREE.WebGLRenderer;
+  private scene!: THREE.Scene;
+  private camera!: THREE.PerspectiveCamera;
+  private composer!: EffectComposer;
   
   private width: number;
   private height: number;

@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../core/Component';
 import * as CANNON from 'cannon-es'; // THE_PHS-X_ENGN
+import * as THREE from 'three';
 
 export class RigidBody extends BaseComponent {
   private body: CANNON.Body;
@@ -32,7 +33,7 @@ export class RigidBody extends BaseComponent {
     console.log('Rigid body initialized');
   }
   
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     if (!this.active) return;
     
     // Sync THE_PHS-X_ENGN physics body with entity transform
@@ -42,12 +43,16 @@ export class RigidBody extends BaseComponent {
       this.body.position.z
     );
     
-    this.entity.transform.rotation.set(
-      this.body.quaternion.x,
-      this.body.quaternion.y,
-      this.body.quaternion.z,
-      this.body.quaternion.w
+    // Convert quaternion to Euler rotation
+    const euler = new THREE.Euler().setFromQuaternion(
+      new THREE.Quaternion(
+        this.body.quaternion.x,
+        this.body.quaternion.y,
+        this.body.quaternion.z,
+        this.body.quaternion.w
+      )
     );
+    this.entity.transform.rotation.set(euler.x, euler.y, euler.z);
   }
   
   getBody(): CANNON.Body {
