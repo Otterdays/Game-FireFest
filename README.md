@@ -1,8 +1,33 @@
-# Fire-Fest: Next-Gen Battlefield Game
+<div align="center">
 
-🔥 **Cutting-edge Three.js multiplayer battlefield game built with bleeding-edge web technologies**
+# 🔥 Fire-Fest: Next-Gen Battlefield Game
+
+![Fire-Fest Battlefield](firefest.png)
+
+**Cutting-edge Three.js multiplayer battlefield game built with bleeding-edge web technologies**
 
 **Version 0.01.0** - Core systems operational with advanced loading screen and error handling.
+
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-0.01.0-blue.svg)](CHANGELOG.md)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue.svg)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-r160+-green.svg)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.0+-purple.svg)](https://vitejs.dev/)
+
+</div>
+
+## 📋 Table of Contents
+
+- [🎮 Current Status](#-current-status-v0010)
+- [🚀 Tech Stack](#-tech-stack)
+- [🎯 Game Features](#-game-features)
+- [🏗️ Architecture](#️-architecture)
+- [🚀 Quick Start](#-quick-start)
+- [🎯 Development Roadmap](#-development-roadmap)
+- [🔧 Configuration](#-configuration)
+- [📚 Documentation](#-documentation)
+- [⚠️ Legal Notice](#️-legal-notice)
+- [📄 License](#-license)
 
 ## ✅ Current Status (v0.01.0)
 
@@ -25,6 +50,20 @@
 - **Enhanced Graphics** - Post-processing effects and PBR materials
 - **AI Enemies** - Intelligent NPC behavior
 - **Level Design** - Multiple maps and environments
+
+## ⭐ Key Features
+
+| Feature | Status | Description |
+|---------|--------|-------------|
+| 🎮 **3D Battlefield** | ✅ Complete | Voxel-style 3D environment with realistic physics |
+| 🔫 **Weapon System** | ✅ Complete | Assault rifle with firing mechanics and ammo |
+| 🏃 **Player Movement** | ✅ Complete | WASD controls with mouse look and jumping |
+| 🎯 **Physics Engine** | ✅ Complete | -THE_PHS-X_ENGN- with Cannon.js integration |
+| 🎨 **Advanced Graphics** | ✅ Complete | Three.js rendering with lighting and shadows |
+| 🔊 **3D Audio** | ✅ Complete | Spatial audio with Howler.js |
+| 🌐 **Networking** | 🚧 In Progress | Socket.io multiplayer foundation |
+| 🤖 **AI Enemies** | 📋 Planned | Intelligent NPC behavior system |
+| 💥 **Destructible Environment** | 📋 Planned | Real-time terrain destruction |
 
 ## 🚀 Tech Stack
 
@@ -104,14 +143,14 @@ src/
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 20+ (LTS recommended)
-- Modern browser with WebGL 2.0 support
-- Git for version control
+- **Node.js 20+** (LTS recommended)
+- **Modern browser** with WebGL 2.0 support
+- **Git** for version control
 
 ### Installation
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/AfyKirby1/Fire-Fest.git
 cd Fire-Fest
 
 # Install dependencies
@@ -123,6 +162,13 @@ npm run dev
 # Build for production
 npm run build
 ```
+
+### 🎮 Play the Game
+1. Run `npm run dev`
+2. Open your browser to `http://localhost:3000`
+3. Use **WASD** to move, **mouse** to look around
+4. **Space** to jump, **Left Click** to shoot
+5. Enjoy the battlefield! 🔥
 
 ### Development Commands
 ```bash
@@ -206,8 +252,25 @@ This software is protected by a proprietary license that strictly prohibits:
 
 ## 🎮 Play Now
 
-[Live Demo](https://fire-fest-game.vercel.app) | [Documentation](https://fire-fest-docs.vercel.app)
+<div align="center">
+
+### 🚀 Ready to Battle?
+
+[![Play Now](https://img.shields.io/badge/Play%20Now-Local%20Development-green?style=for-the-badge)](http://localhost:3000)
+[![Documentation](https://img.shields.io/badge/Documentation-Read%20More-blue?style=for-the-badge)](./docs/)
+[![Report Bug](https://img.shields.io/badge/Report%20Bug-Issues-red?style=for-the-badge)](https://github.com/AfyKirby1/Fire-Fest/issues)
+
+</div>
 
 ---
 
-**Built with ❤️ using cutting-edge web technologies**
+<div align="center">
+
+**🔥 Built with cutting-edge web technologies 🔥**
+
+**Fire-Fest Development Team** | **© 2025 All Rights Reserved**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=flat-square&logo=github)](https://github.com/AfyKirby1/Fire-Fest)
+[![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
+
+</div>
