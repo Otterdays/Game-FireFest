@@ -1,0 +1,296 @@
+import * as THREE from 'three';
+import { nanoid } from 'nanoid';
+import { Entity } from './Entity';
+import { Transform } from './Transform';
+import { EventSystem } from './EventSystem';
+import { RenderSystem } from '../systems/rendering/RenderSystem';
+import { THE_PHS_X_ENGN } from '../systems/physics/PhysicsSystem'; // THE_PHS-X_ENGN
+import { InputSystem } from '../systems/input/InputSystem';
+import { AudioSystem } from '../systems/audio/AudioSystem';
+import { NetworkSystem } from '../systems/network/NetworkSystem';
+
+export interface GameConfig {
+  canvas: HTMLCanvasElement;
+  width: number;
+  height: number;
+  debug: boolean;
+  maxFPS: number;
+}
+
+export class THE_BRAIN_ENGN {
+  private config: GameConfig;
+  private isRunning: boolean = false;
+  private lastTime: number = 0;
+  private targetFrameTime: number = 0;
+  
+  // Core systems
+  private renderSystem: RenderSystem;
+  private physicsSystem: THE_PHS_X_ENGN; // THE_PHS-X_ENGN
+  private inputSystem: InputSystem;
+  private audioSystem: AudioSystem;
+  private networkSystem: NetworkSystem;
+  private eventSystem: EventSystem;
+  
+  // Game state
+  private entities: Map<string, Entity> = new Map();
+  private gameState: 'loading' | 'running' | 'paused' | 'stopped' = 'loading';
+  
+  constructor(config: GameConfig) {
+    this.config = config;
+    this.targetFrameTime = 1000 / config.maxFPS;
+    
+    // Initialize systems
+    this.eventSystem = new EventSystem();
+    this.renderSystem = new RenderSystem(config.canvas, config.width, config.height);
+    this.physicsSystem = new THE_PHS_X_ENGN(); // THE_PHS-X_ENGN
+    this.inputSystem = new InputSystem();
+    this.audioSystem = new AudioSystem();
+    this.networkSystem = new NetworkSystem();
+  }
+  
+  async initialize(): Promise<void> {
+    try {
+      // Initialize core systems (required)
+      console.log('Initializing render system...');
+      await this.renderSystem.initialize();
+      console.log('Render system initialized');
+      
+      console.log('Initializing physics system...');
+      await this.physicsSystem.initialize(); // THE_PHS-X_ENGN
+      console.log('Physics system initialized');
+      
+      console.log('Initializing input system...');
+      await this.inputSystem.initialize();
+      console.log('Input system initialized');
+      
+      console.log('Initializing audio system...');
+      try {
+        await this.audioSystem.initialize();
+        console.log('Audio system initialized');
+      } catch (audioError) {
+        console.warn('Audio system failed to initialize, continuing without audio:', audioError);
+      }
+      
+      // Initialize network system (optional - won't fail if server unavailable)
+      try {
+        console.log('Initializing network system...');
+        await this.networkSystem.initialize();
+        console.log('Network system initialized');
+      } catch (networkError) {
+        console.warn('Network system failed to initialize, continuing in offline mode:', networkError);
+      }
+      
+      // Set up event listeners
+      console.log('Setting up event listeners...');
+      this.setupEventListeners();
+      console.log('Event listeners set up');
+      
+      // Create initial game objects
+      console.log('Creating initial scene...');
+      await this.createInitialScene();
+      console.log('Initial scene created');
+      
+      this.gameState = 'running';
+      console.log('-THE_BRAIN_ENGN- initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize game engine:', error);
+      throw error;
+    }
+  }
+  
+  private setupEventListeners(): void {
+    // Window resize
+    window.addEventListener('resize', () => this.handleResize());
+    
+    // Visibility change
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.pause();
+      } else {
+        this.resume();
+      }
+    });
+    
+    // Game events
+    this.eventSystem.on('entity:destroy', (entityId: string) => {
+      this.destroyEntity(entityId);
+    });
+  }
+  
+  private async createInitialScene(): Promise<void> {
+    // Create ground plane
+    const ground = this.createEntity('ground');
+    const groundGeometry = new THREE.PlaneGeometry(100, 100);
+    const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x90EE90 });
+    const groundMesh = new THREE.Mesh(groundGeometry, groundMaterial);
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.position.y = -1;
+    
+    // Add renderer component
+    this.renderSystem.addObject(groundMesh);
+    
+    // Create some basic lighting
+    const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(50, 50, 50);
+    directionalLight.castShadow = true;
+    
+    this.renderSystem.addLight(ambientLight);
+    this.renderSystem.addLight(directionalLight);
+    
+    // Create player
+    const player = this.createEntity('player');
+    
+    // Add player mesh
+    const playerGeometry = new THREE.CapsuleGeometry(0.5, 2, 4, 8);
+    const playerMaterial = new THREE.MeshLambertMaterial({ color: 0x0066CC });
+    const playerMesh = new THREE.Mesh(playerGeometry, playerMaterial);
+    playerMesh.position.y = 1;
+    playerMesh.castShadow = true;
+    
+    this.renderSystem.addObject(playerMesh);
+  }
+  
+  createEntity(id?: string): Entity {
+    const entityId = id || nanoid();
+    const entity = new Entity(entityId);
+    this.entities.set(entityId, entity);
+    
+    this.eventSystem.emit('entity:created', entity);
+    return entity;
+  }
+  
+  getEntity(id: string): Entity | undefined {
+    return this.entities.get(id);
+  }
+  
+  destroyEntity(id: string): void {
+    const entity = this.entities.get(id);
+    if (entity) {
+      entity.destroy();
+      this.entities.delete(id);
+      this.eventSystem.emit('entity:destroyed', entity);
+    }
+  }
+  
+  start(): void {
+    if (this.isRunning) return;
+    
+    this.isRunning = true;
+    this.lastTime = performance.now();
+    this.gameLoop();
+  }
+  
+  pause(): void {
+    this.gameState = 'paused';
+  }
+  
+  resume(): void {
+    this.gameState = 'running';
+  }
+  
+  stop(): void {
+    this.isRunning = false;
+    this.gameState = 'stopped';
+  }
+  
+  private gameLoop(): void {
+    if (!this.isRunning) return;
+    
+    const currentTime = performance.now();
+    const deltaTime = currentTime - this.lastTime;
+    
+    if (deltaTime >= this.targetFrameTime) {
+      this.update(deltaTime);
+      this.render();
+      this.lastTime = currentTime;
+    }
+    
+    requestAnimationFrame(() => this.gameLoop());
+  }
+  
+  private update(deltaTime: number): void {
+    if (this.gameState !== 'running') return;
+    
+    // Update systems
+    this.inputSystem.update(deltaTime);
+    this.physicsSystem.update(deltaTime); // THE_PHS-X_ENGN
+    this.audioSystem.update(deltaTime);
+    this.networkSystem.update(deltaTime);
+    
+    // Update entities
+    for (const entity of this.entities.values()) {
+      entity.update(deltaTime);
+    }
+    
+    // Emit update event
+    this.eventSystem.emit('game:update', { deltaTime });
+  }
+  
+  private render(): void {
+    this.renderSystem.render();
+  }
+  
+  private handleResize(): void {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    
+    this.renderSystem.resize(width, height);
+  }
+  
+  destroy(): void {
+    this.stop();
+    
+    // Destroy all entities
+    for (const entity of this.entities.values()) {
+      entity.destroy();
+    }
+    this.entities.clear();
+    
+    // Destroy systems
+    this.renderSystem.destroy();
+    this.physicsSystem.destroy(); // THE_PHS-X_ENGN
+    this.inputSystem.destroy();
+    this.audioSystem.destroy();
+    this.networkSystem.destroy();
+    
+    console.log('-THE_BRAIN_ENGN- destroyed');
+  }
+  
+  // Getters
+  get isGameRunning(): boolean {
+    return this.isRunning;
+  }
+  
+  get currentGameState(): string {
+    return this.gameState;
+  }
+  
+  get entityCount(): number {
+    return this.entities.size;
+  }
+  
+  get events(): EventSystem {
+    return this.eventSystem;
+  }
+  
+  get renderer(): RenderSystem {
+    return this.renderSystem;
+  }
+  
+  get physics(): THE_PHS_X_ENGN { // THE_PHS-X_ENGN
+    return this.physicsSystem;
+  }
+  
+  get input(): InputSystem {
+    return this.inputSystem;
+  }
+  
+  get audio(): AudioSystem {
+    return this.audioSystem;
+  }
+  
+  get network(): NetworkSystem {
+    return this.networkSystem;
+  }
+}
