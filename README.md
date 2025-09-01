@@ -184,17 +184,25 @@ VITE_MAX_PLAYERS=64
 - [Networking Guide](./docs/NETWORKING.md)
 - [Performance Guide](./docs/PERFORMANCE.md)
 
-## 🤝 Contributing
+## ⚠️ Legal Notice
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new features
-5. Submit a pull request
+**THIS IS A PROPRIETARY PROJECT WITH EXTREMELY RESTRICTIVE LICENSING**
+
+This software is protected by a proprietary license that strictly prohibits:
+- ❌ **Reproduction** in any form
+- ❌ **Distribution** to third parties  
+- ❌ **Commercial use** of any kind
+- ❌ **Forking** or derivative works
+- ❌ **Reverse engineering** or decompilation
+- ❌ **Public display** without permission
+
+**VIOLATION OF THIS LICENSE MAY RESULT IN LEGAL ACTION AND MONETARY DAMAGES.**
 
 ## 📄 License
 
-MIT License - see [LICENSE](./LICENSE) for details
+**PROPRIETARY LICENSE** - see [LICENSE](./LICENSE) for full terms
+
+**This is NOT an open source project. All rights reserved.**
 
 ## 🎮 Play Now
 
