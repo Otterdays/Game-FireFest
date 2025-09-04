@@ -31,6 +31,7 @@ export class InputSystem {
   private inputState: InputState;
   private canvas: HTMLCanvasElement;
   private isPointerLocked: boolean = false;
+  private allowPointerLock: boolean = true;
   
   constructor() {
     this.inputState = {
@@ -85,6 +86,11 @@ export class InputSystem {
   }
   
   private handleKeyDown(event: KeyboardEvent): void {
+    // Don't process Escape key at all - let pause menu handle it
+    if (event.code === 'Escape') {
+      return;
+    }
+    
     this.inputState.keys.add(event.code);
     
     switch (event.code) {
@@ -110,9 +116,6 @@ export class InputSystem {
         break;
       case 'KeyC':
         this.inputState.crouch = true;
-        break;
-      case 'Escape':
-        this.exitPointerLock();
         break;
     }
   }
@@ -160,7 +163,7 @@ export class InputSystem {
     }
     
     // Request pointer lock on left click
-    if (event.button === 0 && !this.isPointerLocked) {
+    if (event.button === 0 && !this.isPointerLocked && this.allowPointerLock) {
       this.requestPointerLock();
     }
   }
@@ -219,11 +222,11 @@ export class InputSystem {
   }
   
   requestPointerLock(): void {
-    if (this.canvas && !this.isPointerLocked) {
+    if (this.canvas && !this.isPointerLocked && this.allowPointerLock) {
       console.log('Requesting pointer lock...');
       this.canvas.requestPointerLock();
     } else {
-      console.log('Cannot request pointer lock - canvas:', !!this.canvas, 'already locked:', this.isPointerLocked);
+      console.log('Cannot request pointer lock - canvas:', !!this.canvas, 'already locked:', this.isPointerLocked, 'allowed:', this.allowPointerLock);
     }
   }
   
@@ -280,6 +283,32 @@ export class InputSystem {
   
   getPointerLocked(): boolean {
     return this.isPointerLocked;
+  }
+  
+  setAllowPointerLock(allow: boolean): void {
+    this.allowPointerLock = allow;
+    console.log('Pointer lock allowed:', allow);
+  }
+  
+  getAllowPointerLock(): boolean {
+    return this.allowPointerLock;
+  }
+  
+  resetInputState(): void {
+    // Reset all input states to prevent stuck keys
+    this.inputState.keys.clear();
+    this.inputState.moveForward = false;
+    this.inputState.moveBackward = false;
+    this.inputState.moveLeft = false;
+    this.inputState.moveRight = false;
+    this.inputState.jump = false;
+    this.inputState.crouch = false;
+    this.inputState.mouseButtons.left = false;
+    this.inputState.mouseButtons.right = false;
+    this.inputState.mouseButtons.middle = false;
+    this.inputState.mouseDeltaX = 0;
+    this.inputState.mouseDeltaY = 0;
+    console.log('Input state reset');
   }
   
   resetMouseDelta(): void {

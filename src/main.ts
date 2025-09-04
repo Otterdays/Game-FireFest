@@ -6,12 +6,14 @@ class FireFestGame {
   private loadingScreen: HTMLElement;
   private progressBar: HTMLElement;
   private loadingPercentage: HTMLElement;
+  private loadingMessage: HTMLElement;
   
   constructor() {
     this.canvas = document.getElementById('gameCanvas') as HTMLCanvasElement;
     this.loadingScreen = document.getElementById('loadingScreen') as HTMLElement;
     this.progressBar = document.getElementById('progressBar') as HTMLElement;
     this.loadingPercentage = document.getElementById('loadingPercentage') as HTMLElement;
+    this.loadingMessage = document.getElementById('loadingMessage') as HTMLElement;
     
     if (!this.canvas) {
       throw new Error('Game canvas not found');
@@ -66,54 +68,90 @@ class FireFestGame {
     this.showLoadingScreen();
     console.log('Loading screen shown');
     
-    // Start loading progress
-    this.updateProgress(10);
+    // Initialize with realistic progress steps
+    await this.simulateRealisticLoading();
+  }
+  
+  private async simulateRealisticLoading(): Promise<void> {
+    const loadingSteps = [
+      { progress: 5, message: 'Initializing Fire-Fest...', delay: 200 },
+      { progress: 12, message: 'Loading core systems...', delay: 300 },
+      { progress: 18, message: 'Setting up graphics engine...', delay: 400 },
+      { progress: 25, message: 'Creating game engine...', delay: 500 },
+      { progress: 32, message: 'Loading physics engine...', delay: 350 },
+      { progress: 38, message: 'Initializing input system...', delay: 250 },
+      { progress: 45, message: 'Setting up audio system...', delay: 300 },
+      { progress: 52, message: 'Loading 3D assets...', delay: 400 },
+      { progress: 58, message: 'Preparing scene...', delay: 350 },
+      { progress: 65, message: 'Loading textures...', delay: 300 },
+      { progress: 72, message: 'Initializing networking...', delay: 250 },
+      { progress: 78, message: 'Setting up UI framework...', delay: 200 },
+      { progress: 85, message: 'Finalizing systems...', delay: 300 },
+      { progress: 92, message: 'Optimizing performance...', delay: 250 },
+      { progress: 98, message: 'Almost ready...', delay: 200 }
+    ];
     
-    // Create game engine
-    console.log('Creating game engine...');
-    this.gameEngine = new THE_BRAIN_ENGN({
-      canvas: this.canvas,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      debug: true,
-      maxFPS: 60
-    });
-    console.log('Game engine created');
-    this.updateProgress(25);
+    // Execute loading steps with realistic timing
+    for (const step of loadingSteps) {
+      await this.executeLoadingStep(step);
+    }
     
-    // Set up input system canvas
-    console.log('Setting up input system...');
+    // Create actual game engine during the loading simulation
+    await this.createGameEngine();
+    
+    // Final progress update
+    this.updateProgress(100, 'Ready to battle!');
+  }
+  
+  private async executeLoadingStep(step: { progress: number; message: string; delay: number }): Promise<void> {
+    this.updateProgress(step.progress, step.message);
+    await this.delay(step.delay);
+  }
+  
+  private async createGameEngine(): Promise<void> {
     try {
+      // Create game engine
+      console.log('Creating game engine...');
+      this.gameEngine = new THE_BRAIN_ENGN({
+        canvas: this.canvas,
+        width: window.innerWidth,
+        height: window.innerHeight,
+        debug: true,
+        maxFPS: 60
+      });
+      console.log('Game engine created');
+      
+      // Set up input system canvas
+      console.log('Setting up input system...');
       this.gameEngine.input.setCanvas(this.canvas);
       console.log('Input system canvas set');
-      this.updateProgress(40);
-    } catch (error) {
-      console.error('Error setting up input system:', error);
-      throw error;
-    }
-    
-    // Initialize game engine
-    console.log('Initializing game engine...');
-    try {
+      
+      // Initialize game engine
+      console.log('Initializing game engine...');
       await this.gameEngine.initialize();
       console.log('Game engine initialized');
-      this.updateProgress(70);
+      
+      // Start the game
+      console.log('Starting game...');
+      this.gameEngine.start();
+      console.log('Game started');
+      
+      // Set up UI updates
+      console.log('Setting up UI updates...');
+      this.setupUIUpdates();
+      console.log('UI updates set up');
+      
+      // Pause menu is now integrated into the game engine
+      console.log('Pause menu system integrated into game engine');
+      
     } catch (error) {
-      console.error('Error initializing game engine:', error);
+      console.error('Error during game engine creation:', error);
       throw error;
     }
-    
-    // Start the game
-    console.log('Starting game...');
-    this.gameEngine.start();
-    console.log('Game started');
-    this.updateProgress(85);
-    
-    // Set up UI updates
-    console.log('Setting up UI updates...');
-    this.setupUIUpdates();
-    console.log('UI updates set up');
-    this.updateProgress(95);
+  }
+  
+  private delay(ms: number): Promise<void> {
+    return new Promise(resolve => setTimeout(resolve, ms));
   }
   
   private showLoadingScreen(): void {
@@ -125,10 +163,13 @@ class FireFestGame {
     this.loadingScreen.classList.add('hidden');
   }
   
-  private updateProgress(percent: number): void {
+  private updateProgress(percent: number, message?: string): void {
     this.progressBar.style.width = `${percent}%`;
     if (this.loadingPercentage) {
       this.loadingPercentage.textContent = `${Math.round(percent)}%`;
+    }
+    if (message && this.loadingMessage) {
+      this.loadingMessage.textContent = message;
     }
   }
   
@@ -237,5 +278,10 @@ window.addEventListener('error', (event) => {
 });
 
 window.addEventListener('unhandledrejection', (event) => {
-  console.error('Unhandled promise rejection:', event.reason);
+  // Don't log pointer lock errors as they're expected in some cases
+  if (event.reason && event.reason.message && event.reason.message.includes('pointer lock')) {
+    console.warn('Pointer lock promise rejected (expected):', event.reason.message);
+  } else {
+    console.error('Unhandled promise rejection:', event.reason);
+  }
 });

@@ -3,7 +3,7 @@
 ## 🎯 Project Overview
 **Fire-Fest** is a next-generation Three.js multiplayer battlefield game built with cutting-edge web technologies. The project emphasizes modular architecture, performance optimization, and modern development practices.
 
-## 🚀 Current Status: Version 0.01.0 Complete
+## 🚀 Current Status: Version 0.01.1 Complete
 
 ### ✅ Completed Foundation (Phase 1)
 - **Project Structure**: Modern Vite + TypeScript setup
@@ -62,20 +62,17 @@ Fire-Fest/
 │   ├── ARCHITECTURE.md     # System architecture guide
 │   ├── TECH_STACK.md       # Technology stack details
 │   └── COMPONENTS.md       # Component system guide
-├── src/                    # Source code (to be created)
+├── src/                    # Source code
 │   ├── core/              # Game engine core
 │   ├── components/        # Reusable game components
 │   ├── systems/           # Game systems (physics, rendering, etc.)
 │   ├── entities/          # Game entities (players, weapons, etc.)
-│   ├── networking/        # Multiplayer networking
-│   ├── ui/               # User interface components
-│   ├── assets/           # Game assets and resources
-│   └── utils/            # Utility functions
+│   └── ui/               # User interface components
 ├── package.json           # Dependencies and scripts
 ├── vite.config.ts        # Build configuration
 ├── tsconfig.json         # TypeScript configuration
 ├── README.md             # Project overview and setup
-└── SUMMARY.md            # This file
+└── docs/project/SUMMARY.md # This file
 ```
 
 ## 🛠️ Technology Stack

@@ -1,4 +1,28 @@
 ---
+name: Bug report
+about: Create a report to help us improve
+labels: bug
+---
+
+## Bug description
+
+## Steps to reproduce
+1.
+2.
+3.
+
+## Expected behavior
+
+## Screenshots / Logs
+
+## Environment
+- OS:
+- Browser:
+- Node version:
+
+## Additional context
+
+---
 name: Bug Report
 about: Create a report to help us improve Fire-Fest
 title: '[BUG] '

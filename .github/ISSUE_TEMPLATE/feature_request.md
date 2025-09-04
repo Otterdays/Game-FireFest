@@ -1,4 +1,22 @@
 ---
+name: Feature request
+about: Suggest an idea for Fire‑Fest
+labels: enhancement
+---
+
+## Problem / Opportunity
+
+## Proposed solution
+
+## Alternatives considered
+
+## Acceptance criteria
+- [ ]
+- [ ]
+
+## Additional context
+
+---
 name: Feature Request
 about: Suggest an idea for Fire-Fest
 title: '[FEATURE] '

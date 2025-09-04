@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fire-Fest: Start Menu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    
+    /* Background Effects */
+    .bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    
+    .bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+    
+    .bg-vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+      z-index: 2;
+    }
+    
+    .bg-scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('firefest.png') no-repeat center center;
+      background-size: cover;
+      filter: blur(2px);
+      transform: scale(1.05);
+      z-index: 0;
+    }
+    
+    /* Dynamic Effects */
+    .explosion {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(255,107,53,0.8) 0%, rgba(255,107,53,0) 70%);
+      border-radius: 50%;
+      opacity: 0;
+      z-index: 3;
+      animation: explode 2s ease-out;
+      box-shadow: 0 0 50px rgba(255,107,53,0.8);
+    }
+    
+    @keyframes explode {
+      0% {
+        transform: scale(0.1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(3);
+        opacity: 0;
+      }
+    }
+    
+    .bullet-trail {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+      transform-origin: left center;
+      z-index: 3;
+      animation: trail 0.5s linear;
+    }
+    
+    @keyframes trail {
+      0% {
+        transform: scaleX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scaleX(1);
+        opacity: 0;
+      }
+    }
+    
+    .smoke-particle {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, rgba(150,150,150,0.3) 0%, rgba(100,100,100,0) 70%);
+      border-radius: 50%;
+      z-index: 2;
+      animation: smoke 4s ease-out;
+    }
+    
+    @keyframes smoke {
+      0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(2);
+        opacity: 0;
+      }
+    }
+    
+    /* Menu Container */
+    .menu-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    
+    /* Logo Animation */
+    .logo-container {
+      position: relative;
+      margin-bottom: 60px;
+      perspective: 800px;
+    }
+    
+    .logo {
+      font-size: 5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(255,107,53,0.8), 0 0 30px rgba(255,107,53,0.4);
+      position: relative;
+      transform-style: preserve-3d;
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+    
+    .logo span {
+      display: inline-block;
+      animation: letterPulse 2s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.1s);
+    }
+    
+    .logo-fire {
+      background: linear-gradient(45deg, #ff6b35, #ff9500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .logo-fest {
+      background: linear-gradient(45deg, #00d4ff, #00a8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .logo-exclamation {
+      color: #ff3535;
+      animation: exclamationPulse 1s ease-in-out infinite;
+    }
+    
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+      }
+      50% {
+        transform: translateY(-15px) rotateX(5deg);
+      }
+    }
+    
+    @keyframes letterPulse {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(255,107,53,0.8), 0 0 30px rgba(255,107,53,0.4);
+      }
+      50% {
+        transform: scale(1.1);
+        text-shadow: 0 0 30px rgba(255,107,53,1), 0 0 40px rgba(255,107,53,0.6);
+      }
+    }
+    
+    @keyframes exclamationPulse {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(255,53,53,0.8);
+      }
+      50% {
+        transform: scale(1.2);
+        text-shadow: 0 0 30px rgba(255,53,53,1);
+      }
+    }
+    
+    /* Battlefield Subtitle */
+    .subtitle {
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      color: #ffffff;
+      opacity: 0.8;
+      margin-bottom: 60px;
+      text-shadow: 0 0 10px rgba(0,212,255,0.8);
+      animation: subtitlePulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes subtitlePulse {
+      0%, 100% {
+        opacity: 0.8;
+        letter-spacing: 8px;
+      }
+      50% {
+        opacity: 1;
+        letter-spacing: 10px;
+      }
+    }
+    
+    /* Menu Options */
+    .menu-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .menu-option {
+      position: relative;
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      width: 250px;
+      text-align: center;
+    }
+    
+    .menu-option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0) 0%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        rgba(255, 255, 255, 0) 100%);
+      transition: left 0.5s ease;
+    }
+    
+    .menu-option:hover {
+      background: rgba(255, 107, 53, 0.7);
+      border-color: #ff6b35;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+    }
+    
+    .menu-option:hover::before {
+      left: 100%;
+    }
+    
+    .menu-option.play-option {
+      background: rgba(255, 107, 53, 0.3);
+      border-color: rgba(255, 107, 53, 0.5);
+    }
+    
+    .menu-option.play-option:hover {
+      background: rgba(255, 107, 53, 0.8);
+    }
+    
+    /* Version Info */
+    .version-info {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    
+    /* Sound Controls */
+    .sound-control {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+    
+    .sound-control:hover {
+      opacity: 1;
+    }
+    
+    .sound-icon {
+      font-size: 1.2rem;
+    }
+    
+    /* Loading Transition */
+    .loading-transition {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+    
+    .loading-transition.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Container -->
+  <div class="bg-container">
+    <div class="bg-scene"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-vignette"></div>
+  </div>
+  
+  <!-- Dynamic Effects Container (will be filled by JS) -->
+  <div id="effects-container"></div>
+  
+  <!-- Menu Container -->
+  <div class="menu-container">
+    <div class="logo-container">
+      <h1 class="logo">
+        <span class="logo-fire" style="--i:1">F</span>
+        <span class="logo-fire" style="--i:2">I</span>
+        <span class="logo-fire" style="--i:3">R</span>
+        <span class="logo-fire" style="--i:4">E</span>
+        <span style="--i:5">&nbsp;</span>
+        <span class="logo-fest" style="--i:6">F</span>
+        <span class="logo-fest" style="--i:7">E</span>
+        <span class="logo-fest" style="--i:8">S</span>
+        <span class="logo-fest" style="--i:9">T</span>
+        <span class="logo-exclamation" style="--i:10">!</span>
+      </h1>
+    </div>
+    
+    <div class="subtitle">BATTLEFIELD</div>
+    
+    <div class="menu-options">
+      <div class="menu-option play-option" id="play-button">PLAY</div>
+      <div class="menu-option" id="settings-button">SETTINGS</div>
+      <div class="menu-option" id="credits-button">CREDITS</div>
+      <div class="menu-option" id="back-button">BACK TO LANDING</div>
+    </div>
+  </div>
+  
+  <!-- Version Info -->
+  <div class="version-info">VERSION 0.01.1</div>
+  
+  <!-- Sound Control -->
+  <div class="sound-control" id="sound-toggle">
+    <span class="sound-icon">🔊</span>
+    <span>SOUND: ON</span>
+  </div>
+  
+  <!-- Loading Transition -->
+  <div class="loading-transition" id="loading-transition"></div>
+  
+  <!-- Audio Elements -->
+  <audio id="bg-music" loop>
+    <source src="assets/audio/Tallbeard-Sketchbook-2024-06-19.ogg" type="audio/ogg">
+  </audio>
+  <audio id="click-sound">
+    <source src="assets/audio/click.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="hover-sound">
+    <source src="assets/audio/hover.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="explosion-sound">
+    <source src="assets/audio/explosion.mp3" type="audio/mpeg">
+  </audio>
+  
+  <script>
+    // DOM Elements
+    const effectsContainer = document.getElementById('effects-container');
+    const playButton = document.getElementById('play-button');
+    const settingsButton = document.getElementById('settings-button');
+    const creditsButton = document.getElementById('credits-button');
+    const backButton = document.getElementById('back-button');
+    const soundToggle = document.getElementById('sound-toggle');
+    const loadingTransition = document.getElementById('loading-transition');
+    
+    // Audio Elements
+    const bgMusic = document.getElementById('bg-music');
+    const clickSound = document.getElementById('click-sound');
+    const hoverSound = document.getElementById('hover-sound');
+    const explosionSound = document.getElementById('explosion-sound');
+    
+    // Audio Settings
+    let soundEnabled = true;
+    bgMusic.volume = 0.4;
+    clickSound.volume = 0.5;
+    hoverSound.volume = 0.2;
+    explosionSound.volume = 0.3;
+    
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      // Start background effects
+      startBackgroundEffects();
+      
+      // Try to play background music (may be blocked by browser)
+      try {
+        bgMusic.play().catch(err => {
+          console.log('Auto-play prevented. Click anywhere to enable sound.');
+          soundEnabled = false;
+          updateSoundToggle();
+        });
+      } catch (err) {
+        soundEnabled = false;
+        updateSoundToggle();
+      }
+      
+      // Enable sound on first user interaction
+      document.addEventListener('click', () => {
+        if (bgMusic.paused && soundEnabled) {
+          bgMusic.play().catch(err => console.log('Could not play audio'));
+        }
+      }, { once: true });
+    });
+    
+    // Background Effects
+    function startBackgroundEffects() {
+      // Create random explosions
+      setInterval(createRandomExplosion, 2000);
+      
+      // Create random bullet trails
+      setInterval(createRandomBulletTrail, 1000);
+      
+      // Create initial effects
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          createRandomExplosion();
+          createRandomBulletTrail();
+        }, i * 500);
+      }
+    }
+    
+    function createRandomExplosion() {
+      const explosion = document.createElement('div');
+      explosion.className = 'explosion';
+      
+      // Random position
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      
+      explosion.style.left = `${x}px`;
+      explosion.style.top = `${y}px`;
+      
+      effectsContainer.appendChild(explosion);
+      
+      // Play explosion sound if enabled
+      if (soundEnabled) {
+        explosionSound.currentTime = 0;
+        explosionSound.play().catch(err => {});
+      }
+      
+      // Create smoke particles
+      for (let i = 0; i < 5; i++) {
+        createSmokeParticle(x, y);
+      }
+      
+      // Remove after animation completes
+      setTimeout(() => {
+        explosion.remove();
+      }, 2000);
+    }
+    
+    function createRandomBulletTrail() {
+      const trail = document.createElement('div');
+      trail.className = 'bullet-trail';
+      
+      // Random position and angle
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight;
+      const angle = Math.random() * 360;
+      const length = 100 + Math.random() * 200;
+      
+      trail.style.left = `${startX}px`;
+      trail.style.top = `${startY}px`;
+      trail.style.width = `${length}px`;
+      trail.style.transform = `rotate(${angle}deg) scaleX(0)`;
+      
+      effectsContainer.appendChild(trail);
+      
+      // Remove after animation completes
+      setTimeout(() => {
+        trail.remove();
+      }, 500);
+    }
+    
+    function createSmokeParticle(x, y) {
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke-particle';
+      
+      // Position near explosion
+      smoke.style.left = `${x + (Math.random() * 40 - 20)}px`;
+      smoke.style.top = `${y + (Math.random() * 40 - 20)}px`;
+      
+      // Random drift direction
+      const tx = (Math.random() * 100 - 50) + 'px';
+      const ty = (Math.random() * -100 - 20) + 'px';
+      smoke.style.setProperty('--tx', tx);
+      smoke.style.setProperty('--ty', ty);
+      
+      effectsContainer.appendChild(smoke);
+      
+      // Remove after animation completes
+      setTimeout(() => {
+        smoke.remove();
+      }, 4000);
+    }
+    
+    // Sound Toggle
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      
+      if (soundEnabled) {
+        bgMusic.play().catch(err => {});
+      } else {
+        bgMusic.pause();
+      }
+      
+      updateSoundToggle();
+    });
+    
+    function updateSoundToggle() {
+      const icon = soundToggle.querySelector('.sound-icon');
+      const text = soundToggle.querySelector('span:last-child');
+      
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        text.textContent = 'SOUND: ON';
+      } else {
+        icon.textContent = '🔇';
+        text.textContent = 'SOUND: OFF';
+      }
+    }
+    
+    // Menu Button Hover Effects
+    const menuOptions = document.querySelectorAll('.menu-option');
+    menuOptions.forEach(option => {
+      option.addEventListener('mouseenter', () => {
+        if (soundEnabled) {
+          hoverSound.currentTime = 0;
+          hoverSound.play().catch(err => {});
+        }
+      });
+    });
+    
+    // Button Click Handlers
+    playButton.addEventListener('click', () => {
+      if (soundEnabled) {
+        clickSound.play().catch(err => {});
+      }
+      
+      // Show loading transition
+      loadingTransition.classList.add('active');
+      
+      // Navigate to game.html after transition
+      setTimeout(() => {
+        window.location.href = 'game.html';
+      }, 1000);
+    });
+    
+    settingsButton.addEventListener('click', () => {
+      if (soundEnabled) {
+        clickSound.play().catch(err => {});
+      }
+      
+      // Settings functionality would go here
+      alert('Settings functionality coming soon!');
+    });
+    
+    creditsButton.addEventListener('click', () => {
+      if (soundEnabled) {
+        clickSound.play().catch(err => {});
+      }
+      
+      // Credits functionality would go here
+      alert('Credits functionality coming soon!');
+    });
+    
+    backButton.addEventListener('click', () => {
+      if (soundEnabled) {
+        clickSound.play().catch(err => {});
+      }
+      
+      // Show loading transition
+      loadingTransition.classList.add('active');
+      
+      // Navigate back to index.html after transition
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

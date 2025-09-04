@@ -10,6 +10,7 @@ import { InputSystem } from '../systems/input/InputSystem';
 import { AudioSystem } from '../systems/audio/AudioSystem';
 import { NetworkSystem } from '../systems/network/NetworkSystem';
 import { NameBubbleSystem } from '../systems/ui/NameBubbleSystem';
+import { PauseMenuSystem } from '../systems/ui/PauseMenuSystem';
 import { Player } from '../entities/Player';
 
 export interface GameConfig {
@@ -34,6 +35,7 @@ export class THE_BRAIN_ENGN {
   private audioSystem: AudioSystem;
   private networkSystem: NetworkSystem;
   private nameBubbleSystem: NameBubbleSystem;
+  private pauseMenuSystem: PauseMenuSystem;
   private eventSystem: EventSystem;
   
   // Game state
@@ -52,6 +54,10 @@ export class THE_BRAIN_ENGN {
     this.audioSystem = new AudioSystem();
     this.networkSystem = new NetworkSystem();
     this.nameBubbleSystem = new NameBubbleSystem();
+    this.pauseMenuSystem = new PauseMenuSystem({ 
+      container: document.body,
+      gameEngine: this 
+    });
   }
   
   async initialize(): Promise<void> {
@@ -93,6 +99,10 @@ export class THE_BRAIN_ENGN {
       this.nameBubbleSystem.setScene(this.renderSystem.getScene());
       this.nameBubbleSystem.setCamera(this.renderSystem.getCamera());
       console.log('Name bubble system initialized');
+
+      console.log('Initializing pause menu system...');
+      await this.pauseMenuSystem.initialize();
+      console.log('Pause menu system initialized');
       
       // Set up event listeners
       console.log('Setting up event listeners...');
@@ -360,5 +370,23 @@ export class THE_BRAIN_ENGN {
   
   get nameBubbles(): NameBubbleSystem {
     return this.nameBubbleSystem;
+  }
+  
+  get pauseMenu(): PauseMenuSystem {
+    return this.pauseMenuSystem;
+  }
+  
+  pause(): void {
+    if (this.isRunning) {
+      this.isRunning = false;
+      console.log('Game engine paused');
+    }
+  }
+  
+  resume(): void {
+    if (!this.isRunning) {
+      this.isRunning = true;
+      console.log('Game engine resumed');
+    }
   }
 }
