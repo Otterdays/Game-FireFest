@@ -3,7 +3,7 @@
 ## 🎯 Project Overview
 **Fire-Fest** is a next-generation Three.js multiplayer battlefield game built with cutting-edge web technologies. The project emphasizes modular architecture, performance optimization, and modern development practices.
 
-## 🚀 Current Status: Version 0.12 Complete
+## 🚀 Current Status: Version 0.01.4 Complete
 
 ### ✅ Completed Foundation (Phase 1)
 - **Project Structure**: Modern Vite + TypeScript setup
@@ -48,6 +48,15 @@
 - **Input System Integration**: Connected player input to camera controls via event system
 
 ### ✅ Version 0.01.3 Achievements (Phase 6) - Camera Speed & Character Design
+
+### ✅ Version 0.01.4 Achievements (Phase 7) - Audio System Fix
+- **Audio System Debugging**: Identified and resolved critical audio state synchronization issues
+- **Default Settings Fix**: Changed default `audioEnabled` from `false` to `true` for better UX
+- **Initialization Order**: Reorganized audio initialization to load settings system first
+- **State Synchronization**: Fixed sync between local `soundEnabled` and settings system state
+- **Display Updates**: Corrected `updateAllDisplays` to use `currentSettings` instead of `pendingSettings`
+- **Sound Toggle**: Enhanced sound toggle button to properly sync with settings menu
+- **Volume Controls**: Fixed volume sliders to work without muting audio unexpectedly
 - **Optimized Camera Speed**: Increased mouse sensitivity 25x for responsive camera controls
 - **Fixed Mouse Delta System**: Resolved mouse delta accumulation and consumption issues
 - **Character Eyes**: Added funny white eyes with black pupils to the bean character

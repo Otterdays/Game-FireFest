@@ -96,7 +96,7 @@ export class SettingsSystem extends EventEmitter {
       musicVolume: 0.6,
       sfxVolume: 0.8,
       voiceVolume: 0.7,
-      audioEnabled: false,
+      audioEnabled: true,
       
       // Graphics Settings
       resolution: '1920x1080',
@@ -912,8 +912,8 @@ export class SettingsSystem extends EventEmitter {
   }
 
   private updateAllDisplays(): void {
-    // Update all form elements with pending settings
-    Object.entries(this.pendingSettings).forEach(([key, value]) => {
+    // Update all form elements with current settings
+    Object.entries(this.currentSettings).forEach(([key, value]) => {
       const element = document.getElementById(key) as HTMLInputElement | HTMLSelectElement;
       if (element) {
         if (element.type === 'checkbox') {

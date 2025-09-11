@@ -641,4 +641,36 @@ docs/
 
 ---
 
+## Version 0.01.4 - Audio System Fix (Latest Update)
+
+### 🎵 Audio System Debugging & Resolution
+**Date**: Current Session  
+**Status**: ✅ COMPLETED
+
+#### Issues Identified:
+1. **Default Settings Problem**: `audioEnabled` was set to `false` by default in SettingsSystem
+2. **Initialization Order**: Audio started playing before settings system was ready
+3. **State Synchronization**: Local `soundEnabled` variable wasn't syncing with settings system
+4. **Display Updates**: `updateAllDisplays` was using `pendingSettings` instead of `currentSettings`
+
+#### Fixes Applied:
+1. **Changed Default Settings**: Set `audioEnabled: true` in default settings
+2. **Reorganized Initialization**: Settings system loads first, then determines audio state
+3. **Improved Sound Toggle**: Added proper state synchronization between local and settings system
+4. **Fixed Display Updates**: Corrected `updateAllDisplays` to use `currentSettings`
+
+#### Technical Details:
+- **Files Modified**: `src/systems/ui/SettingsSystem.ts`, `start-menu.html`
+- **Key Changes**: Default audio enabled, proper initialization order, state sync
+- **Result**: Audio toggle button and settings menu now work correctly together
+
+#### Current Audio Behavior:
+- ✅ Audio plays when page loads (if enabled in settings)
+- ✅ Sound toggle button in bottom corner works correctly
+- ✅ Settings menu audio controls work properly
+- ✅ Volume sliders work without muting audio
+- ✅ State stays synchronized between toggle and settings
+
+---
+
 *This scratchpad serves as a continuous reference for development progress and decisions.*

@@ -497,6 +497,49 @@
       // Start background effects
       startBackgroundEffects();
       
+      // Initialize settings system first
+      try {
+        console.log('Attempting to import SettingsSystem...');
+        const { SettingsSystem } = await import('./src/systems/ui/SettingsSystem.ts');
+        console.log('SettingsSystem imported successfully:', SettingsSystem);
+        window.settingsSystem = new SettingsSystem({
+          container: document.body
+        });
+        await window.settingsSystem.initialize();
+        console.log('Settings system initialized');
+        
+        // After settings system is initialized, check if audio should be enabled
+        const settings = window.settingsSystem.getSettings();
+        if (settings.audioEnabled) {
+          console.log('Settings indicate audio should be enabled, starting playback');
+          soundEnabled = true;
+          try {
+            await bgMusic.play();
+            console.log('Background music started successfully');
+          } catch (err) {
+            console.log('Auto-play prevented. Click anywhere to enable sound.');
+            soundEnabled = false;
+          }
+        } else {
+          console.log('Settings indicate audio should be disabled');
+          soundEnabled = false;
+        }
+      } catch (error) {
+        console.error('Failed to initialize settings system:', error);
+        console.log('Error details:', error.message);
+        console.log('Error stack:', error.stack);
+        
+        // Fallback: try to start audio if settings system fails
+        try {
+          await bgMusic.play();
+          console.log('Background music started (fallback mode)');
+          soundEnabled = true;
+        } catch (err) {
+          console.log('Auto-play prevented. Click anywhere to enable sound.');
+          soundEnabled = false;
+        }
+      }
+      
       // Try to start audio after user interaction (only if not muted)
       const startAudio = () => {
         console.log('startAudio triggered - checking audio state...');
@@ -530,44 +573,9 @@
         }
       };
       
-      // Initialize settings system first
-      try {
-        console.log('Attempting to import SettingsSystem...');
-        const { SettingsSystem } = await import('./src/systems/ui/SettingsSystem.ts');
-        console.log('SettingsSystem imported successfully:', SettingsSystem);
-        window.settingsSystem = new SettingsSystem({
-          container: document.body
-        });
-        await window.settingsSystem.initialize();
-        console.log('Settings system initialized');
-      } catch (error) {
-        console.error('Failed to initialize settings system:', error);
-        console.log('Error details:', error.message);
-        console.log('Error stack:', error.stack);
-      }
-      
       // Try to start audio on first user interaction (after settings system is ready)
       document.addEventListener('click', startAudio, { once: true });
       document.addEventListener('keydown', startAudio, { once: true });
-      
-      // Try to play background music (may be blocked by browser)
-      try {
-        bgMusic.play().catch(err => {
-          console.log('Auto-play prevented. Click anywhere to enable sound.');
-          soundEnabled = false;
-          updateSoundToggle();
-        });
-      } catch (err) {
-        soundEnabled = false;
-        updateSoundToggle();
-      }
-      
-      // Enable sound on first user interaction
-      document.addEventListener('click', () => {
-        if (bgMusic.paused && soundEnabled) {
-          bgMusic.play().catch(err => console.log('Could not play audio'));
-        }
-      }, { once: true });
       
       // Initialize sound toggle display
       updateSoundToggle();
@@ -589,6 +597,12 @@
           
           // Update settings
           window.settingsSystem.setSettings({ audioEnabled: newAudioEnabled });
+          
+          // Also update local state to keep them in sync
+          soundEnabled = newAudioEnabled;
+          
+          // Update the display immediately
+          updateSoundToggle();
         } else {
           // Fallback to local variable if settings system not available
           console.log('SOUND TOGGLE CLICKED! Current state:', soundEnabled);
