@@ -58,6 +58,8 @@ export class SettingsSystem extends EventEmitter {
   private isInitialized: boolean = false;
   private currentSettings: GameSettings;
   private defaultSettings: GameSettings;
+  private pendingSettings: GameSettings;
+  private hasUnsavedChanges: boolean = false;
 
   constructor(config: SettingsSystemConfig) {
     super();
@@ -65,6 +67,8 @@ export class SettingsSystem extends EventEmitter {
     this.gameEngine = config.gameEngine;
     this.defaultSettings = this.getDefaultSettings();
     this.currentSettings = this.loadSettings();
+    this.pendingSettings = { ...this.currentSettings };
+    this.hasUnsavedChanges = false;
   }
 
   async initialize(): Promise<void> {
@@ -501,6 +505,7 @@ export class SettingsSystem extends EventEmitter {
           
           <div class="settings-footer">
             <button class="settings-button reset" id="resetSettingsBtn">RESET TO DEFAULTS</button>
+            <button class="settings-button cancel" id="cancelSettingsBtn">CANCEL</button>
             <button class="settings-button apply" id="applySettingsBtn">APPLY</button>
           </div>
         </div>
@@ -527,9 +532,11 @@ export class SettingsSystem extends EventEmitter {
     // Footer buttons
     const resetBtn = document.getElementById('resetSettingsBtn');
     const applyBtn = document.getElementById('applySettingsBtn');
+    const cancelBtn = document.getElementById('cancelSettingsBtn');
     
     if (resetBtn) resetBtn.addEventListener('click', () => this.resetToDefaults());
-    if (applyBtn) applyBtn.addEventListener('click', () => this.applySettings());
+    if (applyBtn) applyBtn.addEventListener('click', () => this.applyPendingSettings());
+    if (cancelBtn) cancelBtn.addEventListener('click', () => this.cancelSettings());
 
     // Click outside to close
     const settingsMenu = document.getElementById('settingsMenu');
@@ -552,8 +559,9 @@ export class SettingsSystem extends EventEmitter {
 
     if (audioEnabled) {
       audioEnabled.addEventListener('change', (e) => {
-        this.currentSettings.audioEnabled = (e.target as HTMLInputElement).checked;
+        this.pendingSettings.audioEnabled = (e.target as HTMLInputElement).checked;
         this.updateVolumeDisplay();
+        this.markAsUnsaved();
       });
     }
 
@@ -568,8 +576,9 @@ export class SettingsSystem extends EventEmitter {
       if (element) {
         element.addEventListener('input', (e) => {
           const value = parseFloat((e.target as HTMLInputElement).value);
-          (this.currentSettings as any)[setting] = value;
+          (this.pendingSettings as any)[setting] = value;
           this.updateVolumeDisplay();
+          this.markAsUnsaved();
         });
       }
     });
@@ -903,8 +912,8 @@ export class SettingsSystem extends EventEmitter {
   }
 
   private updateAllDisplays(): void {
-    // Update all form elements with current settings
-    Object.entries(this.currentSettings).forEach(([key, value]) => {
+    // Update all form elements with pending settings
+    Object.entries(this.pendingSettings).forEach(([key, value]) => {
       const element = document.getElementById(key) as HTMLInputElement | HTMLSelectElement;
       if (element) {
         if (element.type === 'checkbox') {
@@ -928,7 +937,7 @@ export class SettingsSystem extends EventEmitter {
   private applySettings(settings?: GameSettings): void {
     const settingsToApply = settings || this.currentSettings;
     
-    // Apply audio settings
+    // Apply audio settings to game engine (if available)
     if (this.gameEngine?.audioSystem) {
       this.gameEngine.audioSystem.setMasterVolume(settingsToApply.masterVolume);
       this.gameEngine.audioSystem.setMusicVolume(settingsToApply.musicVolume);
@@ -936,6 +945,9 @@ export class SettingsSystem extends EventEmitter {
       this.gameEngine.audioSystem.setVoiceVolume(settingsToApply.voiceVolume);
       this.gameEngine.audioSystem.setEnabled(settingsToApply.audioEnabled);
     }
+    
+    // Apply audio settings to start menu elements (if available)
+    this.applyStartMenuAudioSettings(settingsToApply);
 
     // Apply graphics settings
     if (this.gameEngine?.renderSystem) {
@@ -973,10 +985,73 @@ export class SettingsSystem extends EventEmitter {
     this.emit('settingsApplied', settingsToApply);
   }
 
+  private markAsUnsaved(): void {
+    this.hasUnsavedChanges = true;
+    this.updateApplyButton();
+  }
+
+  private updateApplyButton(): void {
+    const applyBtn = document.getElementById('applySettings');
+    if (applyBtn) {
+      applyBtn.style.opacity = this.hasUnsavedChanges ? '1' : '0.5';
+      applyBtn.style.pointerEvents = this.hasUnsavedChanges ? 'auto' : 'none';
+    }
+  }
+
+  private applyStartMenuAudioSettings(settings: GameSettings): void {
+    // Apply to start menu audio elements
+    const bgMusic = document.getElementById('bg-music') as HTMLAudioElement;
+    const clickSound = document.getElementById('click-sound') as HTMLAudioElement;
+    const hoverSound = document.getElementById('hover-sound') as HTMLAudioElement;
+    const explosionSound = document.getElementById('explosion-sound') as HTMLAudioElement;
+    
+    if (bgMusic) {
+      bgMusic.volume = (settings.musicVolume / 100) * (settings.masterVolume / 100);
+      if (!settings.audioEnabled) {
+        bgMusic.pause();
+      } else if (bgMusic.paused) {
+        bgMusic.play().catch(err => console.log('Error playing music:', err));
+      }
+    }
+    
+    if (clickSound) {
+      clickSound.volume = (settings.sfxVolume / 100) * (settings.masterVolume / 100);
+    }
+    
+    if (hoverSound) {
+      hoverSound.volume = (settings.sfxVolume / 100) * (settings.masterVolume / 100);
+    }
+    
+    if (explosionSound) {
+      explosionSound.volume = (settings.sfxVolume / 100) * (settings.masterVolume / 100);
+    }
+    
+    // Update the sound toggle display
+    const soundToggle = document.getElementById('sound-toggle');
+    if (soundToggle) {
+      const soundIcon = soundToggle.querySelector('.sound-icon');
+      const soundText = soundToggle.querySelector('span:last-child');
+      
+      if (soundIcon) {
+        soundIcon.textContent = settings.audioEnabled ? '🔊' : '🔇';
+      }
+      
+      if (soundText) {
+        soundText.textContent = `SOUND: ${settings.audioEnabled ? 'ON' : 'OFF'}`;
+      }
+    }
+  }
+
   show(): void {
     if (!this.isInitialized) {
       this.initialize();
     }
+
+    // Reset pending settings to current settings
+    this.pendingSettings = { ...this.currentSettings };
+    this.hasUnsavedChanges = false;
+    this.updateAllDisplays();
+    this.updateApplyButton();
 
     const settingsMenu = document.getElementById('settingsMenu');
     if (settingsMenu) {
@@ -985,10 +1060,34 @@ export class SettingsSystem extends EventEmitter {
   }
 
   hide(): void {
+    if (this.hasUnsavedChanges) {
+      const confirmed = confirm('You have unsaved changes. Are you sure you want to close without applying?');
+      if (!confirmed) {
+        return;
+      }
+    }
+    
     const settingsMenu = document.getElementById('settingsMenu');
     if (settingsMenu) {
       settingsMenu.classList.remove('visible');
     }
+  }
+
+  applyPendingSettings(): void {
+    this.currentSettings = { ...this.pendingSettings };
+    this.hasUnsavedChanges = false;
+    this.updateApplyButton();
+    this.applySettings(this.currentSettings);
+    this.saveSettings();
+    console.log('Settings applied and saved');
+  }
+
+  cancelSettings(): void {
+    this.pendingSettings = { ...this.currentSettings };
+    this.hasUnsavedChanges = false;
+    this.updateAllDisplays();
+    this.updateApplyButton();
+    console.log('Settings cancelled, reverted to current settings');
   }
 
   getSettings(): GameSettings {

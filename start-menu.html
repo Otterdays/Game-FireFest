@@ -523,21 +523,35 @@
       soundToggle.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        console.log('SOUND TOGGLE CLICKED! Current state:', soundEnabled);
-        soundEnabled = !soundEnabled;
-        console.log('New state:', soundEnabled);
         
-        if (soundEnabled) {
-          console.log('Enabling sound...');
-          bgMusic.play().catch(err => {
-            console.log('Error playing music:', err);
-          });
+        // Use settings system instead of local variable
+        if (window.settingsSystem) {
+          const currentSettings = window.settingsSystem.getSettings();
+          const newAudioEnabled = !currentSettings.audioEnabled;
+          
+          console.log('SOUND TOGGLE CLICKED! Current state:', currentSettings.audioEnabled);
+          console.log('New state:', newAudioEnabled);
+          
+          // Update settings
+          window.settingsSystem.setSettings({ audioEnabled: newAudioEnabled });
         } else {
-          console.log('Disabling sound...');
-          bgMusic.pause();
+          // Fallback to local variable if settings system not available
+          console.log('SOUND TOGGLE CLICKED! Current state:', soundEnabled);
+          soundEnabled = !soundEnabled;
+          console.log('New state:', soundEnabled);
+          
+          if (soundEnabled) {
+            console.log('Enabling sound...');
+            bgMusic.play().catch(err => {
+              console.log('Error playing music:', err);
+            });
+          } else {
+            console.log('Disabling sound...');
+            bgMusic.pause();
+          }
+          
+          updateSoundToggle();
         }
-        
-        updateSoundToggle();
       });
       
       // Test if element is clickable
@@ -656,7 +670,14 @@
       const icon = soundToggle.querySelector('.sound-icon');
       const text = soundToggle.querySelector('span:last-child');
       
-      if (soundEnabled) {
+      // Use settings system if available, otherwise fallback to local variable
+      let audioEnabled = soundEnabled;
+      if (window.settingsSystem) {
+        const settings = window.settingsSystem.getSettings();
+        audioEnabled = settings.audioEnabled;
+      }
+      
+      if (audioEnabled) {
         icon.textContent = '🔊';
         text.textContent = 'SOUND: ON';
       } else {

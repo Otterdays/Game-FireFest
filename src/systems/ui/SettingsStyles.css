@@ -330,6 +330,12 @@
   padding: 1.5rem 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.02);
+  gap: 1rem;
+}
+
+.settings-footer .settings-button {
+  flex: 1;
+  max-width: 150px;
 }
 
 .settings-button {
@@ -369,6 +375,25 @@
   border-color: #00d4ff;
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+
+.settings-button.cancel {
+  background: rgba(255, 100, 100, 0.2);
+  color: #ff6464;
+  border-color: rgba(255, 100, 100, 0.5);
+}
+
+.settings-button.cancel:hover {
+  background: rgba(255, 100, 100, 0.4);
+  border-color: #ff6464;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 100, 100, 0.3);
+}
+
+.settings-button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 /* Responsive Design */
