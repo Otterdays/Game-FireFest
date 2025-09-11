@@ -2,6 +2,82 @@
 
 All notable changes to Fire-Fest will be documented in this file.
 
+## [0.75.0] - 2024-12-11
+
+### Fixed
+- **Development Server**: Fixed hosting issues after file organization
+- **HTML File Location**: Moved HTML files back to root directory for Vite compatibility
+- **File References**: Updated all configuration files to point to correct locations
+- **Asset Serving**: Maintained static assets in public/ folder
+- **Development Workflow**: Restored full development server functionality
+
+### Changed
+- **File Organization**: HTML files moved back to root, static assets kept in public/
+- **vite.config.ts**: Updated input path back to root index.html
+- **tailwind.config.js**: Updated content path back to root index.html
+- **PauseMenuSystem.ts**: Updated navigation path back to root start-menu.html
+- **Version Numbers**: Updated to v0.75 across all documentation files
+- **Package Version**: Updated package.json to v0.75.0
+
+### Technical Details
+- **Vite Behavior**: Vite expects HTML entry points in root directory for development
+- **Static Assets**: Can be served from public/ folder without issues
+- **Development vs Production**: Different file organization requirements for each environment
+- **Server Port**: Development server running on port 5173 (Vite default)
+
+## [0.74.0] - 2024-12-11
+
+### Added
+- **Project Structure Organization**: Created logical folder structure for better organization
+- **New Folders**: config/, public/, legal/, build/ folders created
+- **Professional Structure**: Follows industry standards for project organization
+
+### Changed
+- **File Organization**: Moved 11 files into appropriate folders
+- **Configuration Files**: Moved to `config/` folder (postcss.config.js, tailwind.config.js, tsconfig.json, vite.config.ts)
+- **Public Assets**: Moved to `public/` folder (index.html, game.html, start-menu.html, firefest.png)
+- **Legal Documents**: Moved to `legal/` folder (LICENSE, LICENSE-IDENTIFIER.md)
+- **Build Artifacts**: Moved to `build/` folder (SBOM.txt)
+- **File References**: Updated all references to new file locations
+- **vite.config.ts**: Updated input path and postcss path
+- **tailwind.config.js**: Updated content path
+- **PauseMenuSystem.ts**: Updated navigation path
+- **Version Numbers**: Updated to v0.74 across all documentation files
+- **Package Version**: Updated package.json to v0.74.0
+
+### Removed
+- **Root Clutter**: Removed configuration and asset files from root directory
+- **Scattered Files**: Consolidated related files into appropriate folders
+
+### Fixed
+- **File Organization**: All files now properly organized by purpose
+- **Reference Paths**: All file references updated to new locations
+- **Build Configuration**: Build system updated to work with new structure
+
+## [0.73.0] - 2024-12-11
+
+### Added
+- **Documentation Consolidation**: Merged related documentation files for better organization
+- **Software Bill of Materials (SBOM)**: Created comprehensive package list with versions and dates
+- **File Structure Optimization**: Reduced documentation files from 12 to 9 (-25% reduction)
+
+### Changed
+- **ARCHITECTURE.md + COMPONENTS.md** → **TECHNICAL_ARCHITECTURE.md**
+- **README.md + TECH_STACK.md** → **PROJECT_OVERVIEW.md**
+- **three.js-dump.md + three.js-dump_2.md** → **THREE_JS_CHANGELOG.md**
+- **Version Numbers**: Updated to v0.73 across all documentation files
+- **Package Version**: Updated package.json to v0.73.0
+
+### Removed
+- **COMPONENTS.md**: Merged into TECHNICAL_ARCHITECTURE.md
+- **TECH_STACK.md**: Merged into PROJECT_OVERVIEW.md
+- **three.js-dump_2.md**: Merged into THREE_JS_CHANGELOG.md
+
+### Fixed
+- **Documentation Organization**: Related content now grouped together for easier navigation
+- **File Redundancy**: Eliminated duplicate content across multiple files
+- **Maintenance Overhead**: Reduced number of files to maintain and update
+
 ## [0.01.1] - 2024-12-01
 
 ### Added

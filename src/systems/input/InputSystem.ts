@@ -32,6 +32,9 @@ export class InputSystem {
   private canvas: HTMLCanvasElement;
   private isPointerLocked: boolean = false;
   private allowPointerLock: boolean = true;
+  private mouseSensitivity: number = 1.0;
+  private invertMouse: boolean = false;
+  private keyBindings: Map<string, string> = new Map();
   
   constructor() {
     this.inputState = {
@@ -184,8 +187,16 @@ export class InputSystem {
   
   private handleMouseMove(event: MouseEvent): void {
     if (this.isPointerLocked) {
-      this.inputState.mouseDeltaX += event.movementX;
-      this.inputState.mouseDeltaY += event.movementY;
+      let deltaX = event.movementX * this.mouseSensitivity;
+      let deltaY = event.movementY * this.mouseSensitivity;
+      
+      // Apply mouse inversion if enabled
+      if (this.invertMouse) {
+        deltaY = -deltaY;
+      }
+      
+      this.inputState.mouseDeltaX += deltaX;
+      this.inputState.mouseDeltaY += deltaY;
       // Only log occasionally to avoid spam
       if (Math.random() < 0.01) {
         console.log(`Mouse move (locked): movementX=${event.movementX}, movementY=${event.movementY}, accumulated deltaX=${this.inputState.mouseDeltaX}, deltaY=${this.inputState.mouseDeltaY}`);
@@ -314,6 +325,40 @@ export class InputSystem {
   resetMouseDelta(): void {
     this.inputState.mouseDeltaX = 0;
     this.inputState.mouseDeltaY = 0;
+  }
+  
+  setMouseSensitivity(sensitivity: number): void {
+    this.mouseSensitivity = Math.max(0.1, Math.min(5.0, sensitivity));
+    console.log('Mouse sensitivity set to:', this.mouseSensitivity);
+  }
+  
+  getMouseSensitivity(): number {
+    return this.mouseSensitivity;
+  }
+  
+  setInvertMouse(invert: boolean): void {
+    this.invertMouse = invert;
+    console.log('Mouse inversion set to:', invert);
+  }
+  
+  getInvertMouse(): boolean {
+    return this.invertMouse;
+  }
+  
+  setKeyBindings(bindings: Record<string, string>): void {
+    this.keyBindings.clear();
+    for (const [action, key] of Object.entries(bindings)) {
+      this.keyBindings.set(action, key);
+    }
+    console.log('Key bindings updated:', bindings);
+  }
+  
+  getKeyBindings(): Record<string, string> {
+    const bindings: Record<string, string> = {};
+    for (const [action, key] of this.keyBindings.entries()) {
+      bindings[action] = key;
+    }
+    return bindings;
   }
   
   destroy(): void {

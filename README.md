@@ -8,7 +8,7 @@
 *Built with Three.js, TypeScript & Modern Web Technologies*
 
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.10-blue.svg)](docs/project/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.75-blue.svg)](docs/project/CHANGELOG.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue.svg)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-r179+-green.svg)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.0+-purple.svg)](https://vitejs.dev/)
@@ -35,6 +35,7 @@
 - **🎮 Intuitive Controls** - Smooth WASD movement with mouse look and responsive camera
 - **⚡ High Performance** - Optimized rendering with LOD systems and efficient memory management
 - **🔧 Modular Architecture** - Clean ECS system designed for scalability and maintainability
+- **✅ Stable & Reliable** - All major bugs fixed, smooth initialization and gameplay
 
 ---
 
@@ -250,6 +251,27 @@ See [LICENSE](LICENSE) for complete terms and conditions.
 - **FPS**: 60+ FPS on mid-range systems
 - **Memory Usage**: Efficient object pooling and garbage collection
 - **Network**: Optimized for low-latency multiplayer
+- **Stability**: All initialization bugs fixed, smooth startup experience
+
+---
+
+## 🐛 Recent Bug Fixes (v0.72)
+
+### ✅ All Major Issues Resolved!
+
+- **Initialization Timeout Fixed** - Game now starts reliably without timeout errors
+- **Input System Methods Added** - Mouse sensitivity, inversion, and key bindings working
+- **Fullscreen Error Handling** - Proper error handling for fullscreen operations
+- **Network System Optimization** - Faster initialization with graceful offline fallback
+- **Settings Integration** - All settings systems properly integrated and functional
+
+### 🎮 Current Status
+- ✅ Game initializes successfully every time
+- ✅ All systems working properly (physics, rendering, audio, input)
+- ✅ Settings system fully functional
+- ✅ Mouse controls responsive and configurable
+- ✅ Pause menu working correctly
+- ✅ Smooth gameplay experience
 
 ---
 

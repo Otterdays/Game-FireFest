@@ -155,6 +155,25 @@ export class AudioSystem {
     this.config.voiceVolume = Math.max(0, Math.min(1, volume));
   }
   
+  setEnabled(enabled: boolean): void {
+    if (enabled) {
+      // Resume audio context if suspended
+      if (typeof AudioContext !== 'undefined' || typeof (window as any).webkitAudioContext !== 'undefined') {
+        const AudioContextClass = AudioContext || (window as any).webkitAudioContext;
+        const audioContext = new AudioContextClass();
+        if (audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+      }
+    } else {
+      // Pause all audio when disabled
+      this.pauseMusic();
+      for (const sound of this.sounds.values()) {
+        sound.pause();
+      }
+    }
+  }
+  
   createSpatialSound(id: string, src: string | string[], _position: [number, number, number]): void {
     const sound = new Howl({
       src: Array.isArray(src) ? src : [src],

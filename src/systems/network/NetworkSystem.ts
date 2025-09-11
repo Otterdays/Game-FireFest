@@ -44,10 +44,8 @@ export class NetworkSystem {
     return new Promise((resolve) => {
       try {
         this.socket = io(this.config.serverUrl, {
-          reconnection: true,
-          reconnectionAttempts: this.config.reconnectAttempts,
-          reconnectionDelay: this.config.reconnectDelay,
-          timeout: 2000 // Shorter timeout
+          reconnection: false, // Disable reconnection during initialization
+          timeout: 1000 // Very short timeout for initialization
         });
         
         this.socket.on('connect', () => {
@@ -75,7 +73,7 @@ export class NetworkSystem {
         // Set up message handlers
         this.setupMessageHandlers();
         
-        // Timeout after 2 seconds if no connection
+        // Timeout after 1 second if no connection
         setTimeout(() => {
           if (!this.connected) {
             console.warn('Connection timeout, running in offline mode');
@@ -86,7 +84,7 @@ export class NetworkSystem {
             }
             resolve();
           }
-        }, 2000);
+        }, 1000);
         
       } catch (error) {
         console.warn('Network connection failed, running in offline mode:', error);

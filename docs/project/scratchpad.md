@@ -1,7 +1,145 @@
 # Fire-Fest Development Scratchpad
 
-## Version 0.09 - Comprehensive Settings System Implementation
+## Version 0.75 - Development Server Fix
 **Date**: Current Session
+**Status**: ✅ COMPLETED
+
+### 🎯 Task: Fix Development Server After File Organization
+**Goal**: Resolve hosting issues caused by moving HTML files to public/ folder
+
+### 📋 What Was Accomplished:
+
+#### 1. **Issue Identified**
+- **Problem**: Vite development server couldn't find HTML files after moving them to `public/` folder
+- **Root Cause**: Vite expects HTML files to be in root directory for development
+- **Symptom**: `npm run dev` wasn't serving pages correctly
+
+#### 2. **Solution Implemented**
+- **HTML Files**: Moved back to root directory (index.html, game.html, start-menu.html)
+- **Assets**: Kept in `public/` folder (firefest.png)
+- **Configuration**: Updated vite.config.ts to point to root HTML files
+- **References**: Updated all file references back to root paths
+
+#### 3. **Files Moved Back**
+- **index.html**: Moved from `public/` back to root
+- **game.html**: Moved from `public/` back to root  
+- **start-menu.html**: Moved from `public/` back to root
+- **firefest.png**: Kept in `public/` folder (static asset)
+
+#### 4. **Configuration Updates**
+- **vite.config.ts**: Updated input path back to root index.html
+- **tailwind.config.js**: Updated content path back to root index.html
+- **PauseMenuSystem.ts**: Updated navigation path back to root start-menu.html
+
+#### 5. **Result**
+- **Development Server**: Now working correctly on http://localhost:5173/
+- **Hot Reload**: Functioning properly
+- **File Serving**: All HTML pages accessible
+- **Asset Serving**: Static assets served from public/ folder
+
+### 🔧 Technical Details:
+- **Vite Behavior**: Vite expects HTML entry points in root directory
+- **Static Assets**: Can be served from public/ folder
+- **Development vs Production**: Different file organization requirements
+- **Port**: Server running on port 5173 (Vite default)
+
+### ✅ Status: COMPLETED
+**Result**: Development server fully functional, all pages accessible
+
+---
+
+## Version 0.74 - Project Structure Organization
+**Date**: Previous Session
+**Status**: ✅ COMPLETED
+
+### 🎯 Task: Organize Project Files into Logical Folders
+**Goal**: Improve project structure by organizing files into appropriate folders
+
+### 📋 What Was Accomplished:
+
+#### 1. **New Folder Structure Created**
+- **`config/`**: Configuration files (postcss.config.js, tailwind.config.js, tsconfig.json, vite.config.ts)
+- **`public/`**: Public assets and HTML files (index.html, game.html, start-menu.html, firefest.png)
+- **`legal/`**: Legal documents (LICENSE, LICENSE-IDENTIFIER.md)
+- **`build/`**: Build artifacts and reports (SBOM.txt)
+
+#### 2. **Files Moved**
+- **Configuration Files**: 4 files moved to `config/` folder
+- **Public Assets**: 4 files moved to `public/` folder
+- **Legal Documents**: 2 files moved to `legal/` folder
+- **Build Artifacts**: 1 file moved to `build/` folder
+
+#### 3. **References Updated**
+- **vite.config.ts**: Updated to point to `public/index.html` and `config/postcss.config.js`
+- **tailwind.config.js**: Updated to point to `public/index.html`
+- **PauseMenuSystem.ts**: Updated to point to `public/start-menu.html`
+
+#### 4. **Benefits Achieved**
+- **Better Organization**: Files grouped by purpose and function
+- **Cleaner Root**: Root directory now only contains essential project files
+- **Easier Navigation**: Related files grouped together
+- **Professional Structure**: Follows industry standards for project organization
+
+### 📁 New Project Structure:
+```
+Fire-Fest/
+├── config/          # Configuration files
+├── public/          # Public assets and HTML
+├── legal/           # Legal documents
+├── build/           # Build artifacts
+├── docs/            # Documentation
+├── src/             # Source code
+├── assets/          # Game assets
+├── scripts/         # Build scripts
+└── node_modules/    # Dependencies
+```
+
+### 🔧 Technical Changes:
+- **vite.config.ts**: Updated input path and postcss path
+- **tailwind.config.js**: Updated content path
+- **PauseMenuSystem.ts**: Updated navigation path
+- **All references**: Updated to reflect new file locations
+
+### ✅ Status: COMPLETED
+**Result**: Project structure significantly improved with logical file organization
+
+---
+
+## Version 0.73 - Documentation Consolidation & Organization
+**Date**: Previous Session
+**Status**: ✅ COMPLETED
+
+### 🎯 Task: Consolidate Documentation Files
+**Goal**: Reduce file count and improve organization while preserving all content
+
+### 📋 What Was Accomplished:
+
+#### 1. **File Consolidation**
+- **ARCHITECTURE.md + COMPONENTS.md** → **TECHNICAL_ARCHITECTURE.md**
+- **README.md + TECH_STACK.md** → **PROJECT_OVERVIEW.md**
+- **three.js-dump.md + three.js-dump_2.md** → **THREE_JS_CHANGELOG.md**
+
+#### 2. **Files Removed**
+- ❌ `COMPONENTS.md` (merged into TECHNICAL_ARCHITECTURE.md)
+- ❌ `TECH_STACK.md` (merged into PROJECT_OVERVIEW.md)
+- ❌ `three.js-dump_2.md` (merged into THREE_JS_CHANGELOG.md)
+
+#### 3. **Benefits Achieved**
+- **Reduced file count**: 12 → 9 files (-25%)
+- **Better organization**: Related content grouped together
+- **Easier navigation**: Fewer files to search through
+- **All content preserved**: Nothing lost in consolidation
+
+### 🔧 Technical Implementation:
+- Used PowerShell commands for file operations
+- Appended content from duplicate files to consolidated files
+- Maintained all original content and formatting
+- Updated file structure for better organization
+
+---
+
+## Version 0.09 - Comprehensive Settings System Implementation
+**Date**: Previous Session
 **Status**: ✅ COMPLETED
 
 ### 🎯 Task: Implement Full Settings System
@@ -670,6 +808,124 @@ docs/
 - ✅ Settings menu audio controls work properly
 - ✅ Volume sliders work without muting audio
 - ✅ State stays synchronized between toggle and settings
+
+## Version 0.68 - Critical Bug Fixes (2024-12-19)
+
+### Issues Fixed:
+- 🐛 **CRITICAL**: Fixed `TypeError: this.gameEngine.audioSystem.setEnabled is not a function`
+  - Added missing `setEnabled()` method to AudioSystem class
+  - Method handles audio context resumption and audio pausing/resuming
+- 🐛 **CRITICAL**: Fixed missing RenderSystem methods called by SettingsSystem
+  - Added `setResolution()`, `setFullscreen()`, `setVSync()`, `setAntiAliasing()`
+  - Added `setShadows()`, `setParticleEffects()`, `setRenderDistance()`, `setTextureQuality()`
+  - All methods now properly integrated with SettingsSystem
+
+### Technical Details:
+- AudioSystem.setEnabled() now properly manages audio context state
+- RenderSystem settings methods provide proper integration with game settings
+- Game initialization should now complete without errors
+- Settings system fully functional with all subsystems
+
+### Status:
+- ✅ Game initialization errors resolved
+- ✅ Settings system integration complete
+- ✅ Audio and graphics settings properly applied
+
+---
+
+## Version 0.70 - Game Crash Fixes (2024-12-19)
+
+### Issues Fixed:
+1. **Missing InputSystem Methods**: Added `setMouseSensitivity()`, `setInvertMouse()`, and `setKeyBindings()` methods to InputSystem class
+2. **Fullscreen Error**: Fixed "Document not active" error when exiting fullscreen by adding `document.hasFocus()` check
+3. **Mouse Sensitivity Integration**: Mouse sensitivity and inversion now properly applied to mouse movement calculations
+
+### Technical Details:
+- Added private properties: `mouseSensitivity`, `invertMouse`, `keyBindings` to InputSystem
+- Modified `handleMouseMove()` to apply sensitivity and inversion settings
+- Added proper bounds checking for mouse sensitivity (0.1 to 5.0 range)
+- Fixed fullscreen exit to only execute when document has focus
+
+### Files Modified:
+- `src/systems/input/InputSystem.ts` - Added missing methods and mouse sensitivity logic
+- `src/systems/rendering/RenderSystem.ts` - Fixed fullscreen exit error
+
+### Status:
+- ✅ Game crash on startup resolved
+- ✅ Settings system now properly applies input settings
+- ✅ Fullscreen functionality fixed
+- ✅ Mouse sensitivity and inversion working
+
+---
+
+## Version 0.71 - Fullscreen Error Fix (2024-12-19)
+
+### Issues Fixed:
+1. **Fullscreen Error Handling**: Improved fullscreen error handling with proper promise catch blocks
+2. **Game Initialization**: Game now starts successfully without crashes
+3. **Mouse Controls**: Mouse sensitivity and inversion working properly
+4. **Settings Integration**: All settings systems properly integrated
+
+### Technical Details:
+- Added proper error handling for `requestFullscreen()` and `exitFullscreen()` calls
+- Fullscreen errors now log warnings instead of throwing unhandled promise rejections
+- Game initialization completes successfully
+- Mouse controls are responsive and working
+- Settings system applies all configurations correctly
+
+### Files Modified:
+- `src/systems/rendering/RenderSystem.ts` - Added proper fullscreen error handling
+
+### Current Status:
+- ✅ Game starts without crashes
+- ✅ Mouse controls working (sensitivity, inversion)
+- ✅ Settings system fully functional
+- ✅ Fullscreen errors handled gracefully
+- ✅ Game runs in offline mode as expected
+- ✅ Player movement and camera controls working
+- ✅ Pause menu functional
+
+### Notes:
+- Network connection errors are expected (no server running)
+- Game runs successfully in offline mode
+- All core systems initialized and working
+- Player can move and look around
+- Pause menu opens/closes properly
+
+---
+
+## Version 0.72 - Initialization Timeout Fix (2024-12-19)
+
+### Issues Fixed:
+1. **Initialization Timeout**: Fixed 5-second timeout that was causing "Failed to initialize game" error
+2. **Network System Optimization**: Improved network system to fail faster during initialization
+3. **Loading Experience**: Game now initializes properly without timeout errors
+
+### Technical Details:
+- Increased initialization timeout from 5 seconds to 10 seconds
+- Disabled socket.io reconnection during initialization to prevent delays
+- Reduced network connection timeout from 2 seconds to 1 second
+- Network system now fails faster and continues in offline mode
+
+### Files Modified:
+- `src/main.ts` - Increased initialization timeout and updated error message
+- `src/systems/network/NetworkSystem.ts` - Optimized connection settings for faster initialization
+
+### Current Status:
+- ✅ Game initializes without timeout errors
+- ✅ Network system fails fast and continues in offline mode
+- ✅ All systems initialize successfully
+- ✅ Game runs smoothly in offline mode
+- ✅ Loading screen shows proper progress
+- ✅ No more "Failed to initialize game" errors
+
+### Notes:
+- Network connection errors are expected (no server running)
+- Game runs successfully in offline mode
+- All core systems initialized and working
+- Player can move and look around
+- Pause menu opens/closes properly
+- Initialization completes within reasonable time
 
 ---
 

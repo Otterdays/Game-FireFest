@@ -161,6 +161,62 @@ export class RenderSystem {
     return this.composer;
   }
   
+  // Settings methods for SettingsSystem integration
+  setResolution(resolution: string): void {
+    const [width, height] = resolution.split('x').map(Number);
+    if (width && height) {
+      this.resize(width, height);
+    }
+  }
+  
+  setFullscreen(fullscreen: boolean): void {
+    if (fullscreen) {
+      if (this.canvas.requestFullscreen) {
+        this.canvas.requestFullscreen().catch(err => {
+          console.warn('Failed to enter fullscreen:', err);
+        });
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(err => {
+          console.warn('Failed to exit fullscreen:', err);
+        });
+      }
+    }
+  }
+  
+  setVSync(vsync: boolean): void {
+    // VSync is typically handled by the browser/GPU
+    // This is a placeholder for future implementation
+    console.log(`VSync ${vsync ? 'enabled' : 'disabled'}`);
+  }
+  
+  setAntiAliasing(antiAliasing: boolean): void {
+    this.config.antialias = antiAliasing;
+    // Note: This would require recreating the renderer to take effect
+    console.log(`Anti-aliasing ${antiAliasing ? 'enabled' : 'disabled'}`);
+  }
+  
+  setShadows(shadows: boolean): void {
+    this.config.shadowMap = shadows;
+    this.renderer.shadowMap.enabled = shadows;
+  }
+  
+  setParticleEffects(particleEffects: boolean): void {
+    // Placeholder for particle effects system
+    console.log(`Particle effects ${particleEffects ? 'enabled' : 'disabled'}`);
+  }
+  
+  setRenderDistance(renderDistance: number): void {
+    this.camera.far = renderDistance;
+    this.camera.updateProjectionMatrix();
+  }
+  
+  setTextureQuality(textureQuality: string): void {
+    // Placeholder for texture quality settings
+    console.log(`Texture quality set to: ${textureQuality}`);
+  }
+  
   destroy(): void {
     this.composer.dispose();
     this.renderer.dispose();

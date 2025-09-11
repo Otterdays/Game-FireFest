@@ -25,13 +25,13 @@ class FireFestGame {
   private async initializeGame(): Promise<void> {
     const startTime = Date.now();
     const minLoadTime = 2500; // 2.5 seconds minimum
-    const maxInitTime = 5000; // 5 seconds maximum for initialization
+    const maxInitTime = 10000; // 10 seconds maximum for initialization
     
     try {
       // Add timeout to prevent hanging
       const initPromise = this.performInitialization();
       const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => reject(new Error('Initialization timeout after 5 seconds')), maxInitTime);
+        setTimeout(() => reject(new Error('Initialization timeout after 10 seconds')), maxInitTime);
       });
       
       await Promise.race([initPromise, timeoutPromise]);

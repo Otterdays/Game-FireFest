@@ -21,7 +21,7 @@ export default defineConfig({
     },
     rollupOptions: {
       input: {
-        main: resolve(fileURLToPath(new URL('.', import.meta.url)), 'index.html'),
+        main: resolve(fileURLToPath(new URL('..', import.meta.url)), 'index.html'),
       },
       output: {
         manualChunks: {
@@ -82,7 +82,7 @@ export default defineConfig({
   
   // CSS configuration
   css: {
-    postcss: './postcss.config.js',
+    postcss: './config/postcss.config.js',
   },
   
   // Environment variables
