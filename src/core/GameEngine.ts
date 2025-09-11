@@ -375,18 +375,4 @@ export class THE_BRAIN_ENGN {
   get pauseMenu(): PauseMenuSystem {
     return this.pauseMenuSystem;
   }
-  
-  pause(): void {
-    if (this.isRunning) {
-      this.isRunning = false;
-      console.log('Game engine paused');
-    }
-  }
-  
-  resume(): void {
-    if (!this.isRunning) {
-      this.isRunning = true;
-      console.log('Game engine resumed');
-    }
-  }
 }

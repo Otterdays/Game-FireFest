@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fire-Fest: Start Menu</title>
+  <link rel="stylesheet" href="/src/systems/ui/SettingsStyles.css">
   <style>
     * {
       margin: 0;
@@ -327,6 +328,12 @@
       opacity: 0.7;
       cursor: pointer;
       transition: opacity 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      pointer-events: auto;
     }
     
     .sound-control:hover {
@@ -410,6 +417,7 @@
   <!-- Audio Elements -->
   <audio id="bg-music" loop>
     <source src="assets/audio/Tallbeard-Sketchbook-2024-06-19.ogg" type="audio/ogg">
+    <source src="assets/audio/Tallbeard-Sketchbook-2024-06-19.mp3" type="audio/mpeg">
   </audio>
   <audio id="click-sound">
     <source src="assets/audio/click.mp3" type="audio/mpeg">
@@ -431,11 +439,24 @@
     const soundToggle = document.getElementById('sound-toggle');
     const loadingTransition = document.getElementById('loading-transition');
     
+    // Debug sound toggle element
+    console.log('Sound toggle element found:', soundToggle);
+    if (!soundToggle) {
+      console.error('Sound toggle element not found!');
+    }
+    
     // Audio Elements
     const bgMusic = document.getElementById('bg-music');
     const clickSound = document.getElementById('click-sound');
     const hoverSound = document.getElementById('hover-sound');
     const explosionSound = document.getElementById('explosion-sound');
+    
+    // Debug audio elements
+    console.log('Background music element found:', bgMusic);
+    if (bgMusic) {
+      console.log('Background music src:', bgMusic.src);
+      console.log('Background music paused:', bgMusic.paused);
+    }
     
     // Audio Settings
     let soundEnabled = true;
@@ -444,10 +465,35 @@
     hoverSound.volume = 0.2;
     explosionSound.volume = 0.3;
     
+    // Add error handling for audio loading
+    bgMusic.addEventListener('error', (e) => {
+      console.error('Background music failed to load:', e);
+    });
+    
+    bgMusic.addEventListener('canplaythrough', () => {
+      console.log('Background music loaded successfully');
+    });
+    
     // Initialize
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       // Start background effects
       startBackgroundEffects();
+      
+      // Initialize settings system
+      try {
+        console.log('Attempting to import SettingsSystem...');
+        const { SettingsSystem } = await import('./src/systems/ui/SettingsSystem.ts');
+        console.log('SettingsSystem imported successfully:', SettingsSystem);
+        window.settingsSystem = new SettingsSystem({
+          container: document.body
+        });
+        await window.settingsSystem.initialize();
+        console.log('Settings system initialized');
+      } catch (error) {
+        console.error('Failed to initialize settings system:', error);
+        console.log('Error details:', error.message);
+        console.log('Error stack:', error.stack);
+      }
       
       // Try to play background music (may be blocked by browser)
       try {
@@ -467,6 +513,49 @@
           bgMusic.play().catch(err => console.log('Could not play audio'));
         }
       }, { once: true });
+      
+      // Initialize sound toggle display
+      updateSoundToggle();
+      
+      // Sound Toggle Event Listener - Single clean implementation
+      console.log('Adding click event listener to sound toggle...');
+      
+      soundToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('SOUND TOGGLE CLICKED! Current state:', soundEnabled);
+        soundEnabled = !soundEnabled;
+        console.log('New state:', soundEnabled);
+        
+        if (soundEnabled) {
+          console.log('Enabling sound...');
+          bgMusic.play().catch(err => {
+            console.log('Error playing music:', err);
+          });
+        } else {
+          console.log('Disabling sound...');
+          bgMusic.pause();
+        }
+        
+        updateSoundToggle();
+      });
+      
+      // Test if element is clickable
+      soundToggle.addEventListener('mousedown', () => {
+        console.log('Sound toggle mousedown detected');
+      });
+      
+      soundToggle.addEventListener('mouseup', () => {
+        console.log('Sound toggle mouseup detected');
+      });
+      
+      console.log('Sound toggle event listener attached');
+      
+      // Debug element properties
+      console.log('Sound toggle element:', soundToggle);
+      console.log('Sound toggle style pointer-events:', getComputedStyle(soundToggle).pointerEvents);
+      console.log('Sound toggle style cursor:', getComputedStyle(soundToggle).cursor);
+      console.log('Sound toggle style z-index:', getComputedStyle(soundToggle).zIndex);
     });
     
     // Background Effects
@@ -561,18 +650,7 @@
       }, 4000);
     }
     
-    // Sound Toggle
-    soundToggle.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      
-      if (soundEnabled) {
-        bgMusic.play().catch(err => {});
-      } else {
-        bgMusic.pause();
-      }
-      
-      updateSoundToggle();
-    });
+    // Sound Toggle - moved inside DOMContentLoaded
     
     function updateSoundToggle() {
       const icon = soundToggle.querySelector('.sound-icon');
@@ -618,8 +696,12 @@
         clickSound.play().catch(err => {});
       }
       
-      // Settings functionality would go here
-      alert('Settings functionality coming soon!');
+      // Show settings menu
+      if (window.settingsSystem) {
+        window.settingsSystem.show();
+      } else {
+        console.error('Settings system not initialized');
+      }
     });
     
     creditsButton.addEventListener('click', () => {

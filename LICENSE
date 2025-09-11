@@ -1,64 +1,45 @@
-FIRE-FEST GAME ENGINE LICENSE
-PROPRIETARY SOFTWARE LICENSE AGREEMENT
+FIRE-FEST BATTLEFIELD GAME
+PROPRIETARY SOFTWARE LICENSE
 
-Copyright (c) 2025 Fire-Fest Development Team. All Rights Reserved.
+Copyright (c) 2025 Fire-Fest Team. All Rights Reserved.
 
-IMPORTANT: READ CAREFULLY BEFORE USING THIS SOFTWARE
+NOTICE: This software and associated documentation files (the "Software") are 
+proprietary and confidential. The Software is protected by copyright laws and 
+international treaty provisions.
 
-This software and associated documentation files (the "Software") are the proprietary and confidential information of Fire-Fest Development Team ("Licensor"). The Software is protected by copyright laws and international copyright treaties, as well as other intellectual property laws and treaties.
+RESTRICTIONS:
+1. NO REDISTRIBUTION: You may not distribute, sublicense, or transfer the 
+   Software or any portion thereof to any third party without the express 
+   written consent of the copyright holder.
 
-1. GRANT OF LICENSE
-Subject to the terms and conditions of this License, Licensor hereby grants you a limited, non-exclusive, non-transferable, revocable license to use the Software solely for personal, non-commercial purposes on a single device.
+2. NO MODIFICATION: You may not modify, adapt, alter, translate, or create 
+   derivative works based upon the Software without the express written 
+   consent of the copyright holder.
 
-2. RESTRICTIONS
-You are EXPRESSLY PROHIBITED from:
+3. NO REVERSE ENGINEERING: You may not reverse engineer, decompile, disassemble, 
+   or otherwise attempt to derive the source code of the Software.
 
-a) REPRODUCTION: Copying, duplicating, or reproducing the Software in any form or by any means, including but not limited to digital, electronic, mechanical, or optical reproduction.
+4. NO COMMERCIAL USE: You may not use the Software for any commercial purpose 
+   without the express written consent of the copyright holder.
 
-b) DISTRIBUTION: Distributing, sharing, transmitting, or making available the Software to any third party, whether for free or for consideration.
+5. NO PUBLIC DISPLAY: You may not publicly display, perform, or demonstrate 
+   the Software without the express written consent of the copyright holder.
 
-c) MODIFICATION: Modifying, adapting, altering, translating, or creating derivative works based upon the Software.
+6. CONFIDENTIALITY: You agree to maintain the confidentiality of the Software 
+   and not disclose it to any third party.
 
-d) REVERSE ENGINEERING: Disassembling, decompiling, reverse engineering, or attempting to derive the source code of the Software.
+DISCLAIMER:
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE 
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE 
+SOFTWARE.
 
-e) COMMERCIAL USE: Using the Software for any commercial purpose, including but not limited to sale, rental, lease, or any form of commercial exploitation.
+VIOLATION OF THESE TERMS WILL RESULT IN IMMEDIATE TERMINATION OF YOUR RIGHTS 
+AND MAY SUBJECT YOU TO LEGAL ACTION.
 
-f) FORKING: Creating forks, branches, or any derivative projects based on this Software.
+For licensing inquiries, contact: legal@fire-fest.com
 
-g) PUBLIC DISPLAY: Publicly displaying, performing, or demonstrating the Software without explicit written permission.
-
-h) NETWORK DISTRIBUTION: Making the Software available over a network or any other means of remote access.
-
-i) SUBLICENSING: Granting sublicenses, leases, or other rights to the Software.
-
-j) REMOVAL OF NOTICES: Removing or altering any proprietary notices, labels, or marks on the Software.
-
-3. OWNERSHIP
-The Software is licensed, not sold. Licensor retains all right, title, and interest in and to the Software, including all intellectual property rights therein. This License does not grant you any rights to trademarks, service marks, or trade names of Licensor.
-
-4. TERMINATION
-This License is effective until terminated. Licensor may terminate this License immediately without notice if you fail to comply with any term of this License. Upon termination, you must destroy all copies of the Software and cease all use thereof.
-
-5. NO WARRANTY
-THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-6. INDEMNIFICATION
-You agree to indemnify, defend, and hold harmless Licensor from and against any claims, damages, losses, costs, and expenses (including reasonable attorneys' fees) arising out of or relating to your use of the Software or violation of this License.
-
-7. GOVERNING LAW
-This License shall be governed by and construed in accordance with the laws of the jurisdiction in which Licensor is located, without regard to conflict of law principles.
-
-8. SEVERABILITY
-If any provision of this License is held to be unenforceable or invalid, such provision will be changed and interpreted to accomplish the objectives of such provision to the greatest extent possible under applicable law, and the remaining provisions will continue in full force and effect.
-
-9. ENTIRE AGREEMENT
-This License constitutes the entire agreement between you and Licensor regarding the Software and supersedes all prior or contemporaneous communications and proposals, whether oral or written, between you and Licensor.
-
-10. CONTACT INFORMATION
-For questions regarding this License, contact: legal@fire-fest-game.com
-
-BY USING THE SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ THIS LICENSE, UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS.
-
-VIOLATION OF THIS LICENSE MAY RESULT IN LEGAL ACTION AND MONETARY DAMAGES.
-
-Last Updated: September 1st, 2025
+This license is effective as of January 1, 2025.

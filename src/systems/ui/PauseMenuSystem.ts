@@ -1,4 +1,5 @@
 import { EventEmitter } from '../../core/EventEmitter';
+import { SettingsSystem } from './SettingsSystem';
 
 export interface PauseMenuConfig {
   container: HTMLElement;
@@ -11,18 +12,26 @@ export class PauseMenuSystem extends EventEmitter {
   private isPaused: boolean = false;
   private isInitialized: boolean = false;
   private escapeHandler: (e: KeyboardEvent) => void;
+  private settingsSystem: SettingsSystem;
 
   constructor(config: PauseMenuConfig) {
     super();
     this.container = config.container;
     this.gameEngine = config.gameEngine;
     this.escapeHandler = this.handleEscapeKey.bind(this);
+    this.settingsSystem = new SettingsSystem({
+      container: this.container,
+      gameEngine: this.gameEngine
+    });
   }
 
   async initialize(): Promise<void> {
     if (this.isInitialized) return;
 
     console.log('Initializing PauseMenuSystem...');
+    
+    // Initialize settings system
+    await this.settingsSystem.initialize();
     
     // Create pause menu HTML
     this.createPauseMenuHTML();
@@ -165,8 +174,7 @@ export class PauseMenuSystem extends EventEmitter {
   }
 
   private showSettings(): void {
-    // TODO: Implement settings menu
-    alert('Settings functionality coming soon!');
+    this.settingsSystem.show();
   }
 
   private restart(): void {
@@ -196,6 +204,9 @@ export class PauseMenuSystem extends EventEmitter {
   destroy(): void {
     // Remove event listeners
     document.removeEventListener('keydown', this.escapeHandler);
+    
+    // Destroy settings system
+    this.settingsSystem.destroy();
     
     // Remove pause menu HTML
     const pauseMenu = document.getElementById('pauseMenu');
