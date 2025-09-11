@@ -595,4 +595,50 @@ docs/
 
 ---
 
+## Version 0.12 - Audio Default State & Initialization Fixes
+
+**Date**: December 2024  
+**Focus**: Fix audio playing when disabled, proper initialization order
+
+### 🐛 **Bug Fixes:**
+- **Page loads with audio on** despite settings showing disabled
+- **Initialization order issue** - settings system loaded after user interaction
+- **Race condition** between settings init and audio start triggers
+- **Audio state not respected** on first user interaction
+
+### 🔧 **Technical Changes:**
+- **Default audio state**: Changed `audioEnabled: false` in SettingsSystem
+- **Local variable**: Changed `soundEnabled: false` in start-menu.html
+- **Initialization order**: Settings system now initializes BEFORE user interaction listeners
+- **Debug logging**: Added detailed state logging for audio decision tracking
+- **Timing fix**: `startAudio` function now has access to proper settings state
+
+### 🎵 **Audio System Improvements:**
+- **Silent page load**: Page loads with SOUND: OFF and no audio playing
+- **Proper state management**: Audio only starts when explicitly enabled by user
+- **Settings integration**: Audio state properly synchronized between UI and settings
+- **User interaction flow**: First click/keydown respects current audio settings state
+- **State persistence**: Audio respects disabled state from the moment page loads
+
+### 📁 **Files Modified:**
+- `src/systems/ui/SettingsSystem.ts` - Default audioEnabled: false
+- `start-menu.html` - Local soundEnabled: false, initialization order fix
+- `docs/project/SUMMARY.md` - Updated to Version 0.12
+
+### 🧪 **Testing Results:**
+- **Page loads silently** with SOUND: OFF display
+- **First user interaction** respects disabled audio state
+- **Sound toggle works** properly to enable/disable audio
+- **Settings system** properly manages audio state
+- **No unwanted audio** on page load
+
+### 🎯 **Key Achievements:**
+- **Fixed initialization race condition** between settings and user interaction
+- **Implemented proper default audio state** for better user experience
+- **Enhanced debug logging** for better troubleshooting
+- **Resolved audio state synchronization** between UI and settings system
+- **Improved user experience** with silent page loads
+
+---
+
 *This scratchpad serves as a continuous reference for development progress and decisions.*
