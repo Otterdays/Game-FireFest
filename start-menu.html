@@ -499,11 +499,25 @@
       
       // Try to start audio after user interaction (only if not muted)
       const startAudio = () => {
+        console.log('startAudio triggered - checking audio state...');
+        
         // Check both local soundEnabled and settings system state
         let shouldStart = soundEnabled;
         if (window.settingsSystem) {
           const settings = window.settingsSystem.getSettings();
           shouldStart = settings.audioEnabled;
+          console.log('Settings system state:', {
+            audioEnabled: settings.audioEnabled,
+            localSoundEnabled: soundEnabled,
+            shouldStart: shouldStart,
+            bgMusicPaused: bgMusic.paused
+          });
+        } else {
+          console.log('Settings system not available, using local state:', {
+            localSoundEnabled: soundEnabled,
+            shouldStart: shouldStart,
+            bgMusicPaused: bgMusic.paused
+          });
         }
         
         if (shouldStart && bgMusic.paused) {
@@ -511,14 +525,12 @@
           bgMusic.play().catch(err => {
             console.log('Could not start audio:', err);
           });
+        } else {
+          console.log('Not starting audio - either disabled or already playing');
         }
       };
       
-      // Try to start audio on first user interaction
-      document.addEventListener('click', startAudio, { once: true });
-      document.addEventListener('keydown', startAudio, { once: true });
-      
-      // Initialize settings system
+      // Initialize settings system first
       try {
         console.log('Attempting to import SettingsSystem...');
         const { SettingsSystem } = await import('./src/systems/ui/SettingsSystem.ts');
@@ -533,6 +545,10 @@
         console.log('Error details:', error.message);
         console.log('Error stack:', error.stack);
       }
+      
+      // Try to start audio on first user interaction (after settings system is ready)
+      document.addEventListener('click', startAudio, { once: true });
+      document.addEventListener('keydown', startAudio, { once: true });
       
       // Try to play background music (may be blocked by browser)
       try {
