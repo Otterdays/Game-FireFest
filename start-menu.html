@@ -460,7 +460,7 @@
     }
     
     // Audio Settings
-    let soundEnabled = true;
+    let soundEnabled = false;
     bgMusic.volume = 0.4;
     clickSound.volume = 0.5;
     hoverSound.volume = 0.2;
@@ -479,18 +479,8 @@
       console.log('Background music loaded successfully');
       console.log('Audio duration:', bgMusic.duration);
       console.log('Audio readyState:', bgMusic.readyState);
-      // Start playing if audio is enabled (check both local and settings state)
-      let shouldPlay = soundEnabled;
-      if (window.settingsSystem) {
-        const settings = window.settingsSystem.getSettings();
-        shouldPlay = settings.audioEnabled;
-      }
-      
-      if (shouldPlay) {
-        bgMusic.play().catch(err => {
-          console.log('Error auto-playing music:', err);
-        });
-      }
+      // Don't auto-start audio - wait for user interaction or settings system
+      console.log('Audio loaded but not starting automatically');
     });
     
     bgMusic.addEventListener('loadstart', () => {

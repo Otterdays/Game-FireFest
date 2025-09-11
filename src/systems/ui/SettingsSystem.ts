@@ -82,8 +82,8 @@ export class SettingsSystem extends EventEmitter {
     // Set up event listeners
     this.setupEventListeners();
     
-    // Don't apply settings during initialization - only when user clicks Apply
-    // this.applySettings(this.currentSettings);
+    // Apply initial settings to set up the audio state
+    this.applySettings(this.currentSettings);
     
     this.isInitialized = true;
     console.log('SettingsSystem initialized');
@@ -96,7 +96,7 @@ export class SettingsSystem extends EventEmitter {
       musicVolume: 0.6,
       sfxVolume: 0.8,
       voiceVolume: 0.7,
-      audioEnabled: true,
+      audioEnabled: false,
       
       // Graphics Settings
       resolution: '1920x1080',
