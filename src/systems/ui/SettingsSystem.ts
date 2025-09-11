@@ -82,8 +82,8 @@ export class SettingsSystem extends EventEmitter {
     // Set up event listeners
     this.setupEventListeners();
     
-    // Apply current settings
-    this.applySettings(this.currentSettings);
+    // Don't apply settings during initialization - only when user clicks Apply
+    // this.applySettings(this.currentSettings);
     
     this.isInitialized = true;
     console.log('SettingsSystem initialized');
@@ -1065,6 +1065,9 @@ export class SettingsSystem extends EventEmitter {
     this.hasUnsavedChanges = false;
     this.updateAllDisplays();
     this.updateApplyButton();
+
+    // Don't apply settings when opening - just show the menu
+    // Settings will only be applied when user clicks Apply
 
     const settingsMenu = document.getElementById('settingsMenu');
     if (settingsMenu) {

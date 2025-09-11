@@ -411,10 +411,6 @@
     <span>SOUND: ON</span>
   </div>
   
-  <!-- Debug Audio Button -->
-  <div class="debug-audio" id="debug-audio" style="position: absolute; bottom: 20px; right: 20px; padding: 10px; background: rgba(255,0,0,0.3); border: 1px solid red; cursor: pointer; z-index: 1000;">
-    <span>🔊 TEST AUDIO</span>
-  </div>
   
   <!-- Loading Transition -->
   <div class="loading-transition" id="loading-transition"></div>
@@ -483,8 +479,14 @@
       console.log('Background music loaded successfully');
       console.log('Audio duration:', bgMusic.duration);
       console.log('Audio readyState:', bgMusic.readyState);
-      // Start playing if audio is enabled
-      if (soundEnabled) {
+      // Start playing if audio is enabled (check both local and settings state)
+      let shouldPlay = soundEnabled;
+      if (window.settingsSystem) {
+        const settings = window.settingsSystem.getSettings();
+        shouldPlay = settings.audioEnabled;
+      }
+      
+      if (shouldPlay) {
         bgMusic.play().catch(err => {
           console.log('Error auto-playing music:', err);
         });
@@ -505,9 +507,16 @@
       // Start background effects
       startBackgroundEffects();
       
-      // Try to start audio after user interaction
+      // Try to start audio after user interaction (only if not muted)
       const startAudio = () => {
-        if (soundEnabled && bgMusic.paused) {
+        // Check both local soundEnabled and settings system state
+        let shouldStart = soundEnabled;
+        if (window.settingsSystem) {
+          const settings = window.settingsSystem.getSettings();
+          shouldStart = settings.audioEnabled;
+        }
+        
+        if (shouldStart && bgMusic.paused) {
           console.log('Starting audio after user interaction');
           bgMusic.play().catch(err => {
             console.log('Could not start audio:', err);
@@ -556,30 +565,6 @@
       
       // Initialize sound toggle display
       updateSoundToggle();
-      
-      // Debug audio button
-      const debugAudio = document.getElementById('debug-audio');
-      if (debugAudio) {
-        debugAudio.addEventListener('click', () => {
-          console.log('Debug audio clicked');
-          console.log('bgMusic element:', bgMusic);
-          console.log('bgMusic paused:', bgMusic.paused);
-          console.log('bgMusic volume:', bgMusic.volume);
-          console.log('bgMusic src:', bgMusic.src);
-          console.log('bgMusic readyState:', bgMusic.readyState);
-          
-          if (bgMusic.paused) {
-            console.log('Attempting to play music...');
-            bgMusic.play().then(() => {
-              console.log('Music started successfully');
-            }).catch(err => {
-              console.error('Failed to play music:', err);
-            });
-          } else {
-            console.log('Music is already playing');
-          }
-        });
-      }
       
       // Sound Toggle Event Listener - Single clean implementation
       console.log('Adding click event listener to sound toggle...');
