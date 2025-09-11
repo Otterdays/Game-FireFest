@@ -1006,24 +1006,37 @@ export class SettingsSystem extends EventEmitter {
     const explosionSound = document.getElementById('explosion-sound') as HTMLAudioElement;
     
     if (bgMusic) {
-      bgMusic.volume = (settings.musicVolume / 100) * (settings.masterVolume / 100);
+      const newVolume = settings.musicVolume * settings.masterVolume;
+      console.log('Applying audio settings:', {
+        audioEnabled: settings.audioEnabled,
+        musicVolume: settings.musicVolume,
+        masterVolume: settings.masterVolume,
+        newVolume: newVolume,
+        currentlyPaused: bgMusic.paused
+      });
+      
+      bgMusic.volume = newVolume;
       if (!settings.audioEnabled) {
+        console.log('Audio disabled, pausing music');
         bgMusic.pause();
       } else if (bgMusic.paused) {
+        console.log('Audio enabled and music paused, starting playback');
         bgMusic.play().catch(err => console.log('Error playing music:', err));
+      } else {
+        console.log('Audio enabled and music already playing');
       }
     }
     
     if (clickSound) {
-      clickSound.volume = (settings.sfxVolume / 100) * (settings.masterVolume / 100);
+      clickSound.volume = settings.sfxVolume * settings.masterVolume;
     }
     
     if (hoverSound) {
-      hoverSound.volume = (settings.sfxVolume / 100) * (settings.masterVolume / 100);
+      hoverSound.volume = settings.sfxVolume * settings.masterVolume;
     }
     
     if (explosionSound) {
-      explosionSound.volume = (settings.sfxVolume / 100) * (settings.masterVolume / 100);
+      explosionSound.volume = settings.sfxVolume * settings.masterVolume;
     }
     
     // Update the sound toggle display

@@ -411,6 +411,11 @@
     <span>SOUND: ON</span>
   </div>
   
+  <!-- Debug Audio Button -->
+  <div class="debug-audio" id="debug-audio" style="position: absolute; bottom: 20px; right: 20px; padding: 10px; background: rgba(255,0,0,0.3); border: 1px solid red; cursor: pointer; z-index: 1000;">
+    <span>🔊 TEST AUDIO</span>
+  </div>
+  
   <!-- Loading Transition -->
   <div class="loading-transition" id="loading-transition"></div>
   
@@ -465,6 +470,10 @@
     hoverSound.volume = 0.2;
     explosionSound.volume = 0.3;
     
+    // Force load the audio
+    console.log('Forcing audio load...');
+    bgMusic.load();
+    
     // Add error handling for audio loading
     bgMusic.addEventListener('error', (e) => {
       console.error('Background music failed to load:', e);
@@ -472,12 +481,43 @@
     
     bgMusic.addEventListener('canplaythrough', () => {
       console.log('Background music loaded successfully');
+      console.log('Audio duration:', bgMusic.duration);
+      console.log('Audio readyState:', bgMusic.readyState);
+      // Start playing if audio is enabled
+      if (soundEnabled) {
+        bgMusic.play().catch(err => {
+          console.log('Error auto-playing music:', err);
+        });
+      }
+    });
+    
+    bgMusic.addEventListener('loadstart', () => {
+      console.log('Audio loading started');
+    });
+    
+    bgMusic.addEventListener('error', (e) => {
+      console.error('Audio loading error:', e);
+      console.error('Audio error details:', bgMusic.error);
     });
     
     // Initialize
     window.addEventListener('DOMContentLoaded', async () => {
       // Start background effects
       startBackgroundEffects();
+      
+      // Try to start audio after user interaction
+      const startAudio = () => {
+        if (soundEnabled && bgMusic.paused) {
+          console.log('Starting audio after user interaction');
+          bgMusic.play().catch(err => {
+            console.log('Could not start audio:', err);
+          });
+        }
+      };
+      
+      // Try to start audio on first user interaction
+      document.addEventListener('click', startAudio, { once: true });
+      document.addEventListener('keydown', startAudio, { once: true });
       
       // Initialize settings system
       try {
@@ -516,6 +556,30 @@
       
       // Initialize sound toggle display
       updateSoundToggle();
+      
+      // Debug audio button
+      const debugAudio = document.getElementById('debug-audio');
+      if (debugAudio) {
+        debugAudio.addEventListener('click', () => {
+          console.log('Debug audio clicked');
+          console.log('bgMusic element:', bgMusic);
+          console.log('bgMusic paused:', bgMusic.paused);
+          console.log('bgMusic volume:', bgMusic.volume);
+          console.log('bgMusic src:', bgMusic.src);
+          console.log('bgMusic readyState:', bgMusic.readyState);
+          
+          if (bgMusic.paused) {
+            console.log('Attempting to play music...');
+            bgMusic.play().then(() => {
+              console.log('Music started successfully');
+            }).catch(err => {
+              console.error('Failed to play music:', err);
+            });
+          } else {
+            console.log('Music is already playing');
+          }
+        });
+      }
       
       // Sound Toggle Event Listener - Single clean implementation
       console.log('Adding click event listener to sound toggle...');
