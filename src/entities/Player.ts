@@ -20,21 +20,25 @@ export class Player extends Entity {
     // Create physics body
     const playerShape = new CANNON.Cylinder(0.5, 0.5, 2, 8);
     
-    // Add components
+    // RigidBody first so fixedRotation + physics sync are ready before mesh/controller
+    this.rigidBody = this.addComponent(new RigidBody(this, 1, playerShape, {
+      fixedRotation: true, // [TRACE: debug_20260723_ai_bot_disappear.md]
+      minY: -5,
+      recoverY: 2
+    }));
     this.meshRenderer = this.addComponent(new MeshRenderer(this, playerGeometry, playerMaterial));
-    this.rigidBody = this.addComponent(new RigidBody(this, 1, playerShape));
     this.playerController = this.addComponent(new PlayerController(this));
     
-    // Set initial position
-    this.transform.position.set(0, 1, 0);
+    // Standing on ground plane at y=-1 (cylinder half-height 1 → center ~ y=0+)
+    this.transform.position.set(0, 2, 0);
   }
 
-  async initialize(): Promise<void> {
+  override async initialize(): Promise<void> {
     await super.initialize();
     
     // Set up physics body position after initialization
     const body = this.rigidBody.getBody();
-    body.position.set(0, 1, 0);
+    body.position.set(0, 2, 0);
     body.material = new CANNON.Material('playerMaterial');
     
     // Add some friction and restitution
@@ -43,10 +47,11 @@ export class Player extends Entity {
     
     // Add linear damping to prevent sliding
     body.linearDamping = 0.4;
-    body.angularDamping = 0.4;
+    body.angularDamping = 1.0;
     
-    // Set maximum velocity to prevent extreme speeds
-    body.maxVelocity = 10;
+    // Keep upright (belt-and-suspenders with fixedRotation)
+    body.fixedRotation = true;
+    body.updateMassProperties();
     
     // Add funny eyes to the bean!
     this.addFunnyEyes();
@@ -87,7 +92,7 @@ export class Player extends Entity {
     playerMesh.add(leftPupil);
     playerMesh.add(rightPupil);
     
-    console.log('Added funny eyes to the bean! 👀');
+    console.log('Added funny eyes to the bean!');
   }
 
   getMesh(): THREE.Mesh {
@@ -106,7 +111,7 @@ export class Player extends Entity {
     return this.playerController;
   }
 
-  destroy(): void {
+  override destroy(): void {
     super.destroy();
     console.log(`Player ${this.id} destroyed`);
   }

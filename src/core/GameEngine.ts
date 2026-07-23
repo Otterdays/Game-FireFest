@@ -1,8 +1,6 @@
 import * as THREE from 'three';
-import * as CANNON from 'cannon-es';
 import { nanoid } from 'nanoid';
 import { Entity } from './Entity';
-// import { Transform } from './Transform'; // Unused import
 import { EventSystem } from './EventSystem';
 import { RenderSystem } from '../systems/rendering/RenderSystem';
 import { THE_PHS_X_ENGN } from '../systems/physics/PhysicsSystem'; // THE_PHS-X_ENGN
@@ -12,6 +10,7 @@ import { NetworkSystem } from '../systems/network/NetworkSystem';
 import { NameBubbleSystem } from '../systems/ui/NameBubbleSystem';
 import { PauseMenuSystem } from '../systems/ui/PauseMenuSystem';
 import { Player } from '../entities/Player';
+import { AIBot } from '../entities/AIBot';
 
 export interface GameConfig {
   canvas: HTMLCanvasElement;
@@ -142,27 +141,17 @@ export class THE_BRAIN_ENGN {
   }
   
   private async createInitialScene(): Promise<void> {
-    // Create ground plane with physics
+    // Visual ground only — physics ground already created in THE_PHS_X_ENGN.initialize()
+    // [TRACE: debug_20260723_ai_bot_disappear.md] do NOT add a second physics plane
     const groundGeometry = new THREE.PlaneGeometry(100, 100);
     const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x90EE90 });
     const groundMesh = new THREE.Mesh(groundGeometry, groundMaterial);
     groundMesh.rotation.x = -Math.PI / 2;
     groundMesh.position.y = -1;
-    
-    // Add visual ground to render system
+    groundMesh.receiveShadow = true;
     this.renderSystem.addObject(groundMesh);
     
-    // Create physics ground
-    const groundShape = new CANNON.Plane();
-    const groundBody = new CANNON.Body({ mass: 0 }); // Static body
-    groundBody.addShape(groundShape);
-    groundBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
-    groundBody.position.set(0, -1, 0);
-    
-    // Add physics ground to physics system
-    this.physicsSystem.addBody(groundBody, 'ground');
-    
-    console.log('Ground created with physics');
+    console.log('Visual ground created (physics ground owned by THE_PHS_X_ENGN)');
     
     // Create some basic lighting
     const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
@@ -182,16 +171,12 @@ export class THE_BRAIN_ENGN {
     
     // Add player mesh to render system
     this.renderSystem.addObject(player.getMesh());
-    console.log('Player mesh added to render system:', player.getMesh().position);
-    console.log('Player mesh visible:', player.getMesh().visible);
-    console.log('Player mesh geometry:', player.getMesh().geometry);
-    console.log('Player mesh material:', player.getMesh().material);
     
     // Add player physics body to physics system
     const playerBody = player.getRigidBody().getBody();
     this.physicsSystem.addBody(playerBody, 'player');
     
-    console.log('Player physics body added to physics system at position:', playerBody.position);
+    console.log('Player physics body added at:', playerBody.position);
     
     // Set input system on player controller
     player.getPlayerController().setInputSystem(this.inputSystem);
@@ -204,14 +189,42 @@ export class THE_BRAIN_ENGN {
     // Add name bubble for player
     this.nameBubbleSystem.addPlayerName(player, 'Bean');
     
+    // Spawn AI bots (same upright physics contract as player)
+    await this.spawnAIBots(player);
+    
     // Set player as camera target after a brief delay to ensure everything is initialized
     setTimeout(() => {
       console.log('Setting player mesh as camera target:', player.getMesh());
-      console.log('Player mesh position when setting as target:', player.getMesh().position);
       this.renderSystem.setCameraTarget(player.getMesh());
     }, 100);
 
     console.log('Player entity created and initialized');
+  }
+
+  private async spawnAIBots(player: Player): Promise<void> {
+    const botDefs = [
+      { id: 'bot-alpha', name: 'Bot Alpha', color: 0xff6b35, position: new THREE.Vector3(8, 2, 6) },
+      { id: 'bot-bravo', name: 'Bot Bravo', color: 0xe74c3c, position: new THREE.Vector3(-7, 2, 8) },
+      { id: 'bot-charlie', name: 'Bot Charlie', color: 0xf1c40f, position: new THREE.Vector3(6, 2, -9) }
+    ];
+
+    for (const def of botDefs) {
+      const bot = new AIBot(def.id, {
+        name: def.name,
+        color: def.color,
+        position: def.position
+      });
+
+      this.entities.set(def.id, bot);
+      await bot.initialize();
+
+      this.renderSystem.addObject(bot.getMesh());
+      this.physicsSystem.addBody(bot.getRigidBody().getBody(), def.id);
+      bot.setChaseTarget(player);
+      this.nameBubbleSystem.addPlayerName(bot, def.name);
+
+      console.log(`Spawned AI bot ${def.name} at`, def.position);
+    }
   }
   
   createEntity(id?: string): Entity {
@@ -281,10 +294,15 @@ export class THE_BRAIN_ENGN {
     this.renderSystem.update(deltaTime); // Update camera controller
     
     // Debug player position occasionally
-    const player = this.entities.get('player');
-    if (player && Math.random() < 0.01) { // Log occasionally
-      console.log(`Player transform: ${player.transform.position.x.toFixed(2)}, ${player.transform.position.y.toFixed(2)}, ${player.transform.position.z.toFixed(2)}`);
-      console.log(`Player mesh: ${player.getMesh().position.x.toFixed(2)}, ${player.getMesh().position.y.toFixed(2)}, ${player.getMesh().position.z.toFixed(2)}`);
+    const playerEntity = this.entities.get('player');
+    if (playerEntity instanceof Player && Math.random() < 0.01) {
+      const mesh = playerEntity.getMesh();
+      console.log(
+        `Player transform: ${playerEntity.transform.position.x.toFixed(2)}, ${playerEntity.transform.position.y.toFixed(2)}, ${playerEntity.transform.position.z.toFixed(2)}`
+      );
+      console.log(
+        `Player mesh: ${mesh.position.x.toFixed(2)}, ${mesh.position.y.toFixed(2)}, ${mesh.position.z.toFixed(2)}`
+      );
     }
     
     this.audioSystem.update(deltaTime);

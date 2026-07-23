@@ -71,7 +71,7 @@ export class PlayerName extends BaseComponent {
     return Promise.resolve();
   }
 
-  update(deltaTime: number): void {
+  update(_deltaTime: number): void {
     if (!this.active) {
       console.log('PlayerName not active');
       return;

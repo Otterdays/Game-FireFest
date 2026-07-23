@@ -1,6 +1,6 @@
 {
   "name": "fire-fest",
-  "version": "0.75.0",
+  "version": "0.76.0",
   "description": "Next-gen Three.js multiplayer battlefield game",
   "type": "module",
   "engines": {

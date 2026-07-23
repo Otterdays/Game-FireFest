@@ -32,10 +32,13 @@ export class THE_PHS_X_ENGN {
     // Configure world
     this.world.gravity.set(0, this.config.gravity, 0);
     this.world.broadphase = new CANNON.NaiveBroadphase();
-    // Note: Solver properties may have changed in newer Cannon.js versions
-    // These properties are set during solver creation if available
+    this.world.allowSleep = true;
+
+    // Stable character footing on the ground plane
+    this.world.defaultContactMaterial.friction = 0.4;
+    this.world.defaultContactMaterial.restitution = 0.0;
     
-    // Add ground plane
+    // Add ground plane (single source of truth — GameEngine must NOT add another)
     this.createGround();
     
     console.log('-THE_PHS-X_ENGN- initialized');
@@ -57,6 +60,16 @@ export class THE_PHS_X_ENGN {
   }
   
   addBody(body: CANNON.Body, id?: string): void {
+    // Avoid duplicate world entries when callers re-use an id (e.g. 'ground')
+    if (id && this.bodies.has(id)) {
+      const existing = this.bodies.get(id)!;
+      if (existing !== body) {
+        console.warn(`Physics body id '${id}' already exists — replacing`);
+        this.world.removeBody(existing);
+      } else {
+        return;
+      }
+    }
     this.world.addBody(body);
     if (id) {
       this.bodies.set(id, body);

@@ -67,7 +67,11 @@ export class PlayerController extends BaseComponent {
   }
   
   private handleJump(inputState: any): void {
-    if (!this.physicsBody || !inputState.jump || !this.isGrounded) return;
+    if (!this.physicsBody || !inputState.jump) return;
+
+    // Simple ground proximity check (plane at y=-1, half-height ~1 → stand ~ y=0)
+    this.isGrounded = this.physicsBody.position.y <= 0.35 && Math.abs(this.physicsBody.velocity.y) < 1.5;
+    if (!this.isGrounded) return;
     
     // Apply jump force
     this.physicsBody.velocity.y = this.jumpForce;

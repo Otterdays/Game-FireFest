@@ -83,6 +83,9 @@ export class NameBubbleSystem extends System {
     // Store reference
     this.nameBubbles.set(entity.id, nameBubble);
 
+    // Ensure texture is drawn (constructor alone leaves blank canvas)
+    void nameBubble.initialize();
+
     console.log(`Added name bubble for player: ${playerName} (${entity.id})`);
     return nameBubble;
   }

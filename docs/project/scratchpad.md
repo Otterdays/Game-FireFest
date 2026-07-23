@@ -1,5 +1,53 @@
 # Fire-Fest Development Scratchpad
 
+## Version 0.76 - AI Bot Disappearance Fix
+**Date**: 2026-07-23
+**Status**: ✅ COMPLETED
+**Branch**: `cursor/fix-ai-bot-disappear-db09`
+
+### 🎯 Task: Audit + fix AI agents vanishing while still “on the map”
+**Goal**: Figure out why bots disappear for the player; fix root cause; update docs
+
+### 🔍 Audit Findings
+1. **AI bots were not implemented** — only documented/planned (roadmap + architecture snippets). Offline game spawned a single local player.
+2. **Physics would make any character “disappear”**:
+   - No `fixedRotation` → cylinders tip under lateral force; mesh flops / sinks from view while body+entity remain
+   - RigidBody overwrote transform rotation from physics every frame (fought gameplay yaw)
+   - Invalid quaternion init (Euler xyz stuffed into quat with `w=1`)
+   - Duplicate physics ground (PhysicsSystem + GameEngine both added a plane)
+   - Mesh/transform sync order risk; no floor failsafe for tunneling
+
+### ✅ Fixes Shipped
+- `RigidBody`: `fixedRotation`, proper Euler→quat, minY recover, same-tick mesh sync
+- `Player` + new `AIBot`: upright character contract + floor clamp
+- `AIBehavior` / `AIState`: wander + chase player
+- `GameEngine`: spawn 3 bots; visual-only ground (no second physics plane)
+- `PhysicsSystem`: contact defaults; safe `addBody` replace; single ground owner
+- Name bubbles initialize texture; jump grounded proximity check
+- Root `tsconfig.json` restored so `npm run type-check` actually checks `src/`
+- Regression tests: `src/components/physics/RigidBody.physics.test.ts` (3 passing)
+- Docs: `AGENTS.md`, `docs/project/debugs/debug_20260723_ai_bot_disappear.md`
+
+### 📁 Files Touched
+- `src/components/physics/RigidBody.ts`
+- `src/components/rendering/MeshRenderer.ts`
+- `src/components/ai/AIState.ts` (new)
+- `src/components/ai/AIBehavior.ts` (new)
+- `src/entities/AIBot.ts` (new)
+- `src/entities/Player.ts`
+- `src/core/GameEngine.ts`
+- `src/systems/physics/PhysicsSystem.ts`
+- `src/systems/ui/NameBubbleSystem.ts`
+- `src/components/player/PlayerController.ts`
+- `AGENTS.md`, docs under `docs/project/`
+
+### ✅ Verification
+- `npm run type-check` — pass
+- `npx vitest run src/components/physics/RigidBody.physics.test.ts` — 3/3 pass
+- Cannon sim: no-fixedRotation tips; fixedRotation stays upright on plane
+
+---
+
 ## Version 0.75 - Development Server Fix
 **Date**: Current Session
 **Status**: ✅ COMPLETED

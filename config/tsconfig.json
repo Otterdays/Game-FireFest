@@ -9,8 +9,6 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    
-    /* Strict Type Checking */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -20,16 +18,12 @@
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noPropertyAccessFromIndexSignature": true,
-    
-    /* Advanced Options */
     "useDefineForClassFields": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    
-    /* Path Mapping */
-    "baseUrl": ".",
+    "baseUrl": "..",
     "paths": {
       "@/*": ["src/*"],
       "@core/*": ["src/core/*"],
@@ -44,19 +38,15 @@
     }
   },
   "include": [
-    "src/**/*",
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/**/*.js",
-    "src/**/*.jsx",
-    "vite.config.ts",
-    "vitest.config.ts"
+    "../src/**/*.ts",
+    "../src/**/*.tsx",
+    "./vite.config.ts"
   ],
   "exclude": [
-    "node_modules",
-    "dist",
-    "build",
-    "coverage",
+    "../node_modules",
+    "../dist",
+    "../build",
+    "../coverage",
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/*.spec.ts",
