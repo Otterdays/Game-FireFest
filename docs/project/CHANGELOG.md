@@ -2,6 +2,27 @@
 
 All notable changes to Fire-Fest will be documented in this file.
 
+## [0.76.0] - 2026-07-23
+
+### Fixed
+- **AI / character disappearance**: Characters no longer tip over or sink out of view while their physics body still exists
+- **`fixedRotation`**: Player and AI bot rigid bodies stay upright (root cause of “vanished but still on map”)
+- **Mesh ↔ physics sync**: RigidBody syncs body→transform and pushes mesh same tick; valid Euler→quaternion init
+- **Duplicate ground**: Removed second physics plane from GameEngine (single ground owned by `THE_PHS_X_ENGN`)
+- **Floor failsafe**: Bodies below `minY` recover to spawn height instead of tunneling forever
+- **Typecheck**: Restored root `tsconfig.json` so `tsc` actually typechecks `src/`
+
+### Added
+- **AI bots**: `AIBot` entity + `AIBehavior` (wander/chase) — 3 bots spawn in the initial scene
+- **AGENTS.md**: Agent workflow + physics contract for characters/bots
+- **Debug log**: `docs/project/debugs/debug_20260723_ai_bot_disappear.md`
+- **Physics regression tests**: tip-over vs fixedRotation + tunnel recover
+
+### Changed
+- Package version → `0.76.0`
+- Name bubbles call `initialize()` so labels render
+- Jump uses proximity grounded check
+
 ## [0.75.0] - 2024-12-11
 
 ### Fixed

@@ -26,22 +26,20 @@ export class MeshRenderer extends BaseComponent {
     console.log('Mesh renderer initialized');
   }
   
-  update(_deltaTime: number): void {
-    if (!this.active) {
-      console.log('MeshRenderer not active, skipping update');
-      return;
-    }
-    
-    // Sync mesh with entity transform
+  /** Sync mesh pose from entity transform (also called by RigidBody same-tick). */
+  syncFromTransform(): void {
     this.mesh.position.copy(this.entity.transform.position);
     this.mesh.rotation.copy(this.entity.transform.rotation);
     this.mesh.scale.copy(this.entity.transform.scale);
-    
-    // Debug logging occasionally
-    if (Math.random() < 0.01) { // Log occasionally for debugging
-      console.log(`MeshRenderer update - Entity transform: ${this.entity.transform.position.x.toFixed(2)}, ${this.entity.transform.position.y.toFixed(2)}, ${this.entity.transform.position.z.toFixed(2)}`);
-      console.log(`MeshRenderer update - Mesh position: ${this.mesh.position.x.toFixed(2)}, ${this.mesh.position.y.toFixed(2)}, ${this.mesh.position.z.toFixed(2)}`);
+  }
+
+  update(_deltaTime: number): void {
+    if (!this.active) {
+      return;
     }
+
+    // [TRACE: debug_20260723_ai_bot_disappear.md] keep mesh ↔ world transform aligned
+    this.syncFromTransform();
   }
   
   getMesh(): THREE.Mesh {

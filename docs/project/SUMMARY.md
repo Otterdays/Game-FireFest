@@ -3,7 +3,14 @@
 ## 🎯 Project Overview
 **Fire-Fest** is a next-generation Three.js multiplayer battlefield game built with cutting-edge web technologies. The project emphasizes modular architecture, performance optimization, and modern development practices.
 
-## 🚀 Current Status: Version 0.75 Complete - Development Server Fixed!
+## 🚀 Current Status: Version 0.76 — AI Bot Disappearance Fixed
+
+### ✅ Version 0.76 Achievements (2026-07-23)
+- **Root cause**: Character cylinders tipped without `fixedRotation`; mesh followed underground while entity/body remained → looked like AI “disappeared”
+- **Also**: AI bots were documented but never spawned — now `AIBot` + wander/chase AI spawn in offline play
+- **Physics contract**: upright rigid bodies, single ground plane, mesh/world sync, floor recover failsafe
+- **Docs**: `AGENTS.md` + debug log under `docs/project/debugs/`
+- **Tests**: physics regression suite for tip-over / upright / tunnel recover
 
 ### ✅ Completed Foundation (Phase 1)
 - **Project Structure**: Modern Vite + TypeScript setup
@@ -352,6 +359,6 @@ npm run format       # Format code
 
 ---
 
-**Last Updated**: December 2024  
-**Status**: Version 0.75 Complete - Development Server Fixed & Fully Functional  
-**Next Milestone**: Advanced Physics & Weapon Systems (v0.76)
+**Last Updated**: 2026-07-23  
+**Status**: Version 0.76 — AI bots spawn + upright physics (disappearance fixed)  
+**Next Milestone**: Bot combat / weapons interaction (v0.77)
