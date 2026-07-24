@@ -1,8 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // Paths relative to this file (config/) — project root is parent
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "../index.html",
+    "../game.html",
+    "../start-menu.html",
+    "../src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {

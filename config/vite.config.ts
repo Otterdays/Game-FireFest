@@ -64,19 +64,19 @@ export default defineConfig({
     open: true,
   },
   
-  // Path resolution
+  // Path resolution (config/ → project root via ..)
   resolve: {
     alias: {
-      '@': resolve(fileURLToPath(new URL('./src', import.meta.url))),
-      '@core': resolve(fileURLToPath(new URL('./src/core', import.meta.url))),
-      '@components': resolve(fileURLToPath(new URL('./src/components', import.meta.url))),
-      '@systems': resolve(fileURLToPath(new URL('./src/systems', import.meta.url))),
-      '@entities': resolve(fileURLToPath(new URL('./src/entities', import.meta.url))),
-      '@networking': resolve(fileURLToPath(new URL('./src/networking', import.meta.url))),
-      '@ui': resolve(fileURLToPath(new URL('./src/ui', import.meta.url))),
-      '@assets': resolve(fileURLToPath(new URL('./src/assets', import.meta.url))),
-      '@utils': resolve(fileURLToPath(new URL('./src/utils', import.meta.url))),
-      '@types': resolve(fileURLToPath(new URL('./src/types', import.meta.url))),
+      '@': resolve(fileURLToPath(new URL('../src', import.meta.url))),
+      '@core': resolve(fileURLToPath(new URL('../src/core', import.meta.url))),
+      '@components': resolve(fileURLToPath(new URL('../src/components', import.meta.url))),
+      '@systems': resolve(fileURLToPath(new URL('../src/systems', import.meta.url))),
+      '@entities': resolve(fileURLToPath(new URL('../src/entities', import.meta.url))),
+      '@networking': resolve(fileURLToPath(new URL('../src/networking', import.meta.url))),
+      '@ui': resolve(fileURLToPath(new URL('../src/ui', import.meta.url))),
+      '@assets': resolve(fileURLToPath(new URL('../src/assets', import.meta.url))),
+      '@utils': resolve(fileURLToPath(new URL('../src/utils', import.meta.url))),
+      '@types': resolve(fileURLToPath(new URL('../src/types', import.meta.url))),
     },
   },
   

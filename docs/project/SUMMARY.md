@@ -3,7 +3,13 @@
 ## 🎯 Project Overview
 **Fire-Fest** is a next-generation Three.js multiplayer battlefield game built with cutting-edge web technologies. The project emphasizes modular architecture, performance optimization, and modern development practices.
 
-## 🚀 Current Status: Version 0.76 — AI Bot Disappearance Fixed
+## 🚀 Current Status: Version 0.76.1 — Launch Artifact + Audit
+
+### ✅ Version 0.76.1 Achievements (2026-07-24)
+- **`launch.bat`**: Root Windows launcher (`npm install` → `npm run dev`)
+- **Tooling fix**: Vite/Tailwind configs under `config/` correctly pointed at project root (`--config`, `../src` aliases, Tailwind content globs)
+- **Health check**: Fresh `npm install`; `type-check` pass; physics regression tests 3/3; offline scene still spawns player + 3 AI bots with upright physics
+- **Audit notes**: 26 npm audit findings (track separately); thin test suite; HTML `/public/` asset path warning; SettingsSystem oversize flagged out-of-scope
 
 ### ✅ Version 0.76 Achievements (2026-07-23)
 - **Root cause**: Character cylinders tipped without `fixedRotation`; mesh followed underground while entity/body remained → looked like AI “disappeared”
@@ -270,10 +276,12 @@ Fire-Fest/
 
 ## 🔧 Development Commands
 ```bash
-npm run dev          # Start development server
+launch.bat           # Windows: install deps + start Vite (preferred)
+npm run dev          # Start development server (port 3000; next free if busy)
 npm run build        # Build for production
 npm run preview      # Preview production build
 npm run test         # Run test suite
+npm run type-check   # TypeScript --noEmit
 npm run lint         # Lint code
 npm run format       # Format code
 ```
@@ -359,6 +367,6 @@ npm run format       # Format code
 
 ---
 
-**Last Updated**: 2026-07-23  
-**Status**: Version 0.76 — AI bots spawn + upright physics (disappearance fixed)  
-**Next Milestone**: Bot combat / weapons interaction (v0.77)
+**Last Updated**: 2026-07-24  
+**Status**: Version 0.76.1 — launch.bat + config path audit; gameplay still v0.76 bots/physics  
+**Next Milestone**: Bot combat / weapons interaction (v0.77); npm audit remediation

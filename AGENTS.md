@@ -36,6 +36,11 @@ Fire-Fest is a Three.js + TypeScript + Vite voxel battlefield game using an ECS 
 - Trace comments: `// [TRACE: filename.md]` when linking to docs
 - No hardcoded secrets / env-specific URLs in source
 
+## Launch
+- Windows: `launch.bat` (runs `npm install` then `npm run dev`)
+- Dev server: Vite via `config/vite.config.ts` — default **http://localhost:3000/** (next free port if busy)
+- Scripts must keep `--config config/vite.config.ts` (config is not at repo root)
+
 ## Workflow Checklist
 - [ ] Update `docs/project/scratchpad.md` during work
 - [ ] Log bugs under `docs/project/debugs/`

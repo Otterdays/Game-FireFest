@@ -1,5 +1,51 @@
 # Fire-Fest Development Scratchpad
 
+## Version 0.76.1 - Launch + Project Audit
+**Date**: 2026-07-24
+**Status**: ✅ COMPLETED
+**Focus**: `launch.bat`, fresh install, health check, doc sync
+
+### 🎯 Task
+- Add/run `launch.bat`
+- Audit project health (deps, type-check, tests, physics contract, tooling)
+- Update status docs
+
+### 🔍 Audit Findings
+1. **No `launch.bat`** — missing launch artifact; added root `launch.bat` (`npm install` → `npm run dev`)
+2. **`node_modules` absent** — clean checkout; `tsc` / vitest failed until `npm install`
+3. **Vite config not wired** — config lives in `config/vite.config.ts` but scripts called bare `vite` (root default). Scripts now use `--config config/vite.config.ts`
+4. **Broken path aliases** — aliases used `./src` from `config/` → resolved to `config/src`. Fixed to `../src`
+5. **Tailwind content paths** — relative to `config/` so `./index.html` matched nothing → empty content warning. Fixed to `../…`
+6. **Physics / AI contract (v0.76) still intact** — `fixedRotation` on Player + AIBot; single physics ground in `THE_PHS_X_ENGN`; visual ground only in `GameEngine`; 3 bots spawn
+7. **Tests thin** — only `RigidBody.physics.test.ts` (3 tests); no AI/combat coverage
+8. **npm audit** — 26 vulns (3 critical, 18 high); notable: vitest ≤3.2.5 UI RCE, `ws` via engine.io-client. No force-upgrade this session (breaking)
+9. **Deprecated / smell deps** — `eslint@8`, `webrtc` package (EBADENGINE / odd for browser client), husky prepare ok
+10. **Port** — vite wants **3000**; this session fell back to **3001** (3000 in use)
+11. **Asset path warning** — HTML still references `/public/firefest.png`; Vite serves public at `/firefest.png`
+12. **Out-of-scope** — `SettingsSystem.ts` ~1039 lines (over 400-line soft limit); phantom aliases `@networking`/`@ui`/`@utils`/`@types` folders don’t exist yet
+
+### ✅ Verification
+- `npm install` — 690 packages
+- `npm run type-check` — pass
+- `npx vitest run` — 3/3 pass
+- `npm run dev` — Vite ready at http://localhost:3001/
+
+### 📁 Files Touched
+- `launch.bat` (new)
+- `package.json` (vite --config scripts)
+- `config/vite.config.ts` (alias roots)
+- `config/tailwind.config.js` (content paths)
+- `docs/project/scratchpad.md`, `SUMMARY.md`, `CHANGELOG.md`, `SBOM.md`
+- `AGENTS.md` (launch note)
+
+### 🚀 Next
+- [ ] Free/use port 3000 or document 3001 fallback
+- [ ] Fix `/public/firefest.png` → `/firefest.png` in HTML
+- [ ] Address npm audit (vitest major, ws) deliberately
+- [ ] Bot combat / weapons (planned v0.77)
+
+---
+
 ## Version 0.76 - AI Bot Disappearance Fix
 **Date**: 2026-07-23
 **Status**: ✅ COMPLETED

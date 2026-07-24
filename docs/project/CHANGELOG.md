@@ -2,6 +2,20 @@
 
 All notable changes to Fire-Fest will be documented in this file.
 
+## [0.76.1] - 2026-07-24
+
+### Added
+- **`launch.bat`**: Windows one-click install + `npm run dev`
+
+### Fixed
+- **Vite scripts**: `dev` / `build` / `preview` now pass `--config config/vite.config.ts`
+- **Vite aliases**: `@*` paths resolve to project `src/` from `config/` (was incorrectly `config/src`)
+- **Tailwind content**: Globs point at root HTML + `src/` so PostCSS no longer sees empty content
+
+### Changed
+- Package version remains `0.76.0` gameplay baseline; docs track tooling as **0.76.1**
+- Project audit logged in `docs/project/scratchpad.md` (deps, tests, npm audit, physics contract)
+
 ## [0.76.0] - 2026-07-23
 
 ### Fixed
